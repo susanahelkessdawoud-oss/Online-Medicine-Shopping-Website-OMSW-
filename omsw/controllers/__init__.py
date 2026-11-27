@@ -16,3 +16,5 @@ def register_blueprints(app):
     from . import orders, admin_orders
     app.register_blueprint(orders.bp)
     app.register_blueprint(admin_orders.bp)
+    from . import admin_users
+    app.register_blueprint(admin_users.bp)

@@ -6,6 +6,7 @@
   <a href="{{ url_for('admin.products') }}" {% if 'product' in here %}aria-current="page"{% endif %}>Products</a>
   <a href="{{ url_for('admin_inventory.inventory') }}" {% if 'inventory' in here or 'restock' in here %}aria-current="page"{% endif %}>Inventory</a>
   <a href="{{ url_for('admin.categories') }}" {% if 'categor' in here %}aria-current="page"{% endif %}>Categories</a>
-  <a href="/admin/users" {% if 'user' in here %}aria-current="page"{% endif %}>Customers</a>
+  <a href="{{ url_for('admin_users.users') }}" {% if 'admin_users.user' in here %}aria-current="page"{% endif %}>Customers</a>
+  <a href="{{ url_for('admin_users.settings') }}" {% if here == 'admin_users.settings' %}aria-current="page"{% endif %}>Settings</a>
   <a href="{{ url_for('admin.audit_log') }}" {% if 'audit' in here %}aria-current="page"{% endif %}>Audit log</a>
 </nav>
