@@ -1,4 +1,4 @@
-"""UserRepository — all SQL for users, auth_tokens and addresses. Parameterised queries only (NFR-017)."""
+"""UserRepository — all SQL for users, auth_tokens and addresses. Parameterised queries only (NFR-014)."""
 from ..db import get_db
 
 
@@ -38,9 +38,10 @@ class UserRepository:
     def use_token(self, token_id, used_at):
         self.db.execute("UPDATE auth_tokens SET used_at = ? WHERE token_id = ?", (used_at, token_id))
 
-    def invalidate_tokens(self, user_id, token_type, used_at):
-        self.db.execute("UPDATE auth_tokens SET used_at = ? WHERE user_id = ? AND token_type = ? AND used_at IS NULL",
-                        (used_at, user_id, token_type))
+    def expire_tokens(self, user_id, token_type, now):
+        """Supersede earlier unused links: they expire now (used_at stays NULL, so 'used' keeps meaning 'used')."""
+        self.db.execute("UPDATE auth_tokens SET expires_at = ? WHERE user_id = ? AND token_type = ? AND used_at IS NULL"
+                        " AND expires_at > ?", (now, user_id, token_type, now))
 
     # addresses
     def addresses(self, user_id):

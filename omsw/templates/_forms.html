@@ -1,0 +1,17 @@
+{# Form helpers: every field has a visible label and its error is rendered directly under it (NFR-022). #}
+{% macro field(name, label, value="", type="text", errors={}, autocomplete=None, help=None, required=True, attrs="", input_name=None) %}
+  {% set err = errors.get(name) %}
+  <div class="mb-3">
+    <label for="{{ name }}" class="form-label">{{ label }}{% if not required %} <span class="optional">(optional)</span>{% endif %}</label>
+    <input type="{{ type }}" class="form-control{% if err %} is-invalid{% endif %}" id="{{ name }}" name="{{ input_name or name }}"
+           {% if type != 'password' %}value="{{ value or '' }}"{% endif %}
+           {% if autocomplete %}autocomplete="{{ autocomplete }}"{% endif %}
+           {% if required %}required{% endif %}
+           {% if err or help %}aria-describedby="{% if err %}{{ name }}-error{% endif %}{% if help %} {{ name }}-help{% endif %}"{% endif %}
+           {% if err %}aria-invalid="true"{% endif %} {{ attrs|safe }}>
+    {% if help %}<div id="{{ name }}-help" class="form-text">{{ help }}</div>{% endif %}
+    {% if err %}<div id="{{ name }}-error" class="invalid-feedback d-block">{{ err }}</div>{% endif %}
+  </div>
+{% endmacro %}
+
+{% macro csrf() %}<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">{% endmacro %}

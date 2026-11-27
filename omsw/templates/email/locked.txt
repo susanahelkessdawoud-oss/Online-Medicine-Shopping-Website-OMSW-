@@ -1,0 +1,10 @@
+Hello {{ name }},
+
+Your OMSW account was locked for {{ minutes }} minutes after {{ attempts }} failed log-in attempts.
+
+If this was you, wait {{ minutes }} minutes and try again, or reset your password:
+{{ base_url }}/forgot-password
+
+If this was not you, reset your password now.
+
+OMSW — Online Medicine Shopping Website

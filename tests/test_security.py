@@ -85,5 +85,5 @@ def test_logout_ends_session(guarded_app):
     make_user(guarded_app)
     login(client)
     from tests.conftest import post_form
-    post_form(client, "/logout", {}, get_url="/login")
+    post_form(client, "/logout", {}, get_url="/account")
     assert client.get("/probe/customer").status_code == 302

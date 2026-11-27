@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% from "_forms.html" import field, csrf %}
+{% block title %}Reset password{% endblock %}
+{% block content %}
+<section class="narrow">
+  <h1>Reset your password</h1>
+  <p class="lead-muted">Enter your e-mail address. We will send a link that is valid for 30 minutes.</p>
+  <form method="post" novalidate>
+    {{ csrf() }}
+    {{ field("email", "E-mail", type="email", autocomplete="email") }}
+    <button type="submit" class="btn btn-primary">Send reset link</button>
+  </form>
+</section>
+{% endblock %}

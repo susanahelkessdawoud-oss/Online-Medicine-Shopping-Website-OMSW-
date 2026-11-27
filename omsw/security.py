@@ -1,8 +1,9 @@
-"""Password hashing, CSRF protection, session idle timeout and role-based access (FR-010, FR-013, NFR-012..015).
+"""Password hashing, CSRF protection, session idle timeout and role-based access.
+FR-010, FR-013, FR-014, NFR-009, NFR-010, NFR-012, NFR-014, NFR-015.
 
-Password hashing uses Werkzeug's scrypt (salted, memory-hard). SRS NFR-012 names bcrypt; bcrypt is not
-available in this environment, and scrypt meets the same requirement (salted adaptive hash). Recorded
-as a deviation in docs/verification/REQUIREMENTS_CHECKLIST.md.
+Password hashing uses Werkzeug's scrypt (salted, memory-hard). SRS NFR-009 names bcrypt; the bcrypt package
+cannot be installed in this environment, and scrypt is a salted adaptive hash of at least equal strength.
+Recorded as a deviation in docs/verification/REQUIREMENTS_CHECKLIST.md.
 """
 import hmac
 import re
@@ -93,7 +94,7 @@ def _load_user():
         return
     row = get_db().execute("SELECT * FROM users WHERE user_id = ?", (uid,)).fetchone()
     if row is None or not row["is_active"]:
-        session.clear()                  # deactivated accounts lose their session (FR-062)
+        session.clear()                  # deactivated accounts lose their session at once (FR-017)
         return
     g.user = row
     session["last_seen"] = clock.iso(now)
