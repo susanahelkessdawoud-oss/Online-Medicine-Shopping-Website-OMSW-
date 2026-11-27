@@ -1,0 +1,22 @@
+Hello {{ name }},
+
+We received your order {{ number }}.
+
+{% for l in lines -%}
+{{ "%2d"|format(l.quantity) }} x {{ l.name }}{% if l.requires_prescription %} (Rx){% endif %} @ {{ l.price|money }} = {{ l.line_total|money }}
+{% endfor %}
+Subtotal: {{ bill.subtotal|money }}
+Delivery: {{ "Free" if bill.free_delivery else bill.delivery_fee|money }}
+Total:    {{ bill.total|money }}
+Payment:  {{ "Card (paid)" if method == "CARD" else "Cash on delivery" }}
+Deliver to: {{ address }}
+
+{% if status == "AWAITING_RX" -%}
+Your order contains prescription medicines. The pharmacist will review your prescription before the order is confirmed.
+{%- else -%}
+We will let you know when the order is confirmed.
+{%- endif %}
+
+Invoice: {{ base_url }}/orders/{{ order_id }}/invoice
+
+OMSW — Online Medicine Shopping Website

@@ -10,3 +10,6 @@ def register_blueprints(app):
     app.register_blueprint(admin.media)
     from . import admin_inventory
     app.register_blueprint(admin_inventory.bp)
+    from . import cart, checkout
+    app.register_blueprint(cart.bp)
+    app.register_blueprint(checkout.bp)

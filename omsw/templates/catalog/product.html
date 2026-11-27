@@ -19,7 +19,23 @@
       <dt>Category</dt><dd>{{ p.category_name }}</dd>
     </dl>
     {% if p.description %}<p>{{ p.description }}</p>{% endif %}
-    {% block buy %}{% endblock %}
+    {% set user = current_user() %}
+    {% if not user or user.role == 'CUSTOMER' %}
+      {% if av[1] != 'out' %}
+      <form method="post" action="{{ url_for('cart.add', product_id=p.product_id) }}" class="buy-box" novalidate>
+        {{ csrf() }}
+        <div class="buy-box__qty">
+          <label for="quantity" class="form-label">Quantity</label>
+          <input type="number" id="quantity" name="quantity" class="form-control{% if cart_error %} is-invalid{% endif %}" value="1" min="1" max="{{ [p.quantity_in_stock, 10]|min }}" step="1" required{% if cart_error %} aria-invalid="true" aria-describedby="quantity-error"{% endif %}>
+        </div>
+        <button type="submit" class="btn btn-primary">Add to cart</button>
+        {% if cart_error %}<div id="quantity-error" class="invalid-feedback d-block" role="alert">{{ cart_error }}</div>{% endif %}
+        {% if not user %}<p class="meta">You will be asked to log in or create an account first.</p>{% endif %}
+      </form>
+      {% else %}
+      <p class="meta">This product is out of stock. Check back after the next delivery.</p>
+      {% endif %}
+    {% endif %}
   </div>
 </div>
 {% endblock %}

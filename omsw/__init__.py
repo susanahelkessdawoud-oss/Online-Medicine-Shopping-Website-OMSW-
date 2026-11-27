@@ -14,6 +14,9 @@ def create_app(config_class=Config) -> Flask:
     from .adapters.notifier import build_notifier
     app.extensions["notifier"] = build_notifier(app.config)
 
+    from .adapters.payment_gateway import SimulatedGateway
+    app.extensions["payment_gateway"] = SimulatedGateway()
+
     from . import security
     security.init_app(app)
 

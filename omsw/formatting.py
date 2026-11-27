@@ -24,7 +24,17 @@ def status_badge(status):
     return {"label": label, "cls": cls}
 
 
+def cart_count():
+    from flask import g
+    user = g.get("user")
+    if user is None or user["role"] != "CUSTOMER":
+        return 0
+    from .services.cart import CartService
+    return CartService().count(user["user_id"])
+
+
 def init_app(app):
+    app.jinja_env.globals["cart_count"] = cart_count
     app.jinja_env.filters["money"] = money
     app.jinja_env.globals["availability"] = availability
     app.jinja_env.globals["status_badge"] = status_badge
