@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="admin-shell">
+  {% include "admin/_nav.html" %}
+  <div class="admin-main">{% block admin %}{% endblock %}</div>
+</div>
+{% endblock %}

@@ -1,0 +1,22 @@
+{% extends "admin/_base.html" %}
+{% block title %}Audit log{% endblock %}
+{% block admin %}
+<h1>Audit log</h1>
+<p class="meta">Latest 200 changes to products, categories and stock. Order status changes are in each order's history.</p>
+<form method="get" class="search-bar">
+  <label for="entity" class="visually-hidden">Entity</label>
+  <select id="entity" name="entity" class="form-select">
+    <option value="">All entities</option>
+    {% for e in ("PRODUCT", "CATEGORY", "INVENTORY", "USER") %}<option value="{{ e }}" {% if entity == e %}selected{% endif %}>{{ e|title }}</option>{% endfor %}
+  </select>
+  <button class="btn btn-outline-primary" type="submit">Filter</button>
+</form>
+{% if rows %}
+<div class="table-responsive">
+<table class="table table-sm align-top">
+  <thead><tr><th scope="col">Time (UTC)</th><th scope="col">User</th><th scope="col">Entity</th><th scope="col">Action</th><th scope="col">Before</th><th scope="col">After</th></tr></thead>
+  <tbody>{% for r in rows %}<tr><td>{{ r.created_at }}</td><td>{{ r.user_name or "System" }}</td><td>{{ r.entity_type|title }} #{{ r.entity_id }}</td><td>{{ r.action }}</td><td><code class="json">{{ r.old_value or "—" }}</code></td><td><code class="json">{{ r.new_value or "—" }}</code></td></tr>{% endfor %}</tbody>
+</table>
+</div>
+{% else %}<p>No changes recorded yet.</p>{% endif %}
+{% endblock %}

@@ -13,6 +13,7 @@ def app(tmp_path):
     class Cfg(TestConfig):
         DATABASE = str(tmp_path / "test.sqlite3")
         UPLOAD_FOLDER = str(tmp_path / "uploads")
+        PRODUCT_IMAGE_FOLDER = str(tmp_path / "product_images")
     app = create_app(Cfg)
     with app.app_context():
         from omsw.db import init_db

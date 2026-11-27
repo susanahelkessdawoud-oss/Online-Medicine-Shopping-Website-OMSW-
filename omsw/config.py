@@ -5,6 +5,7 @@ class Config:
     SECRET_KEY = os.environ.get("OMSW_SECRET_KEY", "dev-only-change-me")
     DATABASE = os.environ.get("OMSW_DATABASE", os.path.join(os.getcwd(), "instance", "omsw.sqlite3"))
     UPLOAD_FOLDER = os.environ.get("OMSW_UPLOAD_FOLDER", os.path.join(os.getcwd(), "instance", "prescriptions"))
+    PRODUCT_IMAGE_FOLDER = os.environ.get("OMSW_IMAGE_FOLDER", os.path.join(os.getcwd(), "instance", "product_images"))
     # Fernet key for prescription files at rest (NFR-016). Derived from SECRET_KEY when not set.
     FILE_ENCRYPTION_KEY = os.environ.get("OMSW_FILE_KEY")
     MAX_CONTENT_LENGTH = 6 * 1024 * 1024

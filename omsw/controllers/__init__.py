@@ -5,3 +5,6 @@ def register_blueprints(app):
     app.register_blueprint(account.bp)
     from . import catalog
     app.register_blueprint(catalog.bp)
+    from . import admin
+    app.register_blueprint(admin.bp)
+    app.register_blueprint(admin.media)
