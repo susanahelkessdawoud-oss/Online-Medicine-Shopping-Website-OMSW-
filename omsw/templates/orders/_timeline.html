@@ -1,0 +1,11 @@
+<ol class="timeline">
+  {% for h in history %}
+    {% set b = status_badge(h.status) %}
+    <li class="timeline__item timeline__item--{{ b.cls }}">
+      <span class="badge status status--{{ b.cls }}">{{ b.label }}</span>
+      <time datetime="{{ h.changed_at }}">{{ h.changed_at[:16] }} UTC</time>
+      {% if show_actor %}<span class="meta">{{ h.changed_by_name or "System" }}</span>{% endif %}
+      {% if h.note %}<p class="timeline__note">{{ h.note }}</p>{% endif %}
+    </li>
+  {% endfor %}
+</ol>

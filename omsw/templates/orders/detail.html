@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% from "_forms.html" import csrf %}
+{% block title %}Order {{ order.order_number }}{% endblock %}
+{% block content %}
+{% set b = status_badge(order.status) %}
+<nav aria-label="Breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="{{ url_for('orders.my_orders') }}">My orders</a></li><li class="breadcrumb-item active" aria-current="page">{{ order.order_number }}</li></ol></nav>
+<div class="page-head">
+  <h1>Order {{ order.order_number }}</h1>
+  <span class="badge status status--{{ b.cls }} badge-lg">{{ b.label }}</span>
+</div>
+{% if error %}<div class="alert alert-danger" role="alert">{{ error }}</div>{% endif %}
+<div class="row g-4">
+  <div class="col-lg-8">
+    <div class="panel">{% include "orders/_items.html" %}</div>
+    {% include "orders/_rx.html" %}
+  </div>
+  <div class="col-lg-4">
+    <div class="panel">
+      <dl class="spec">
+        <dt>Placed</dt><dd>{{ order.order_date[:16] }} UTC</dd>
+        <dt>Deliver to</dt><dd>{{ order.shipping_address }}{% if order.shipping_phone %}<br>{{ order.shipping_phone }}{% endif %}</dd>
+        <dt>Payment</dt><dd>{{ "Credit card" if order.payment_method == 'CARD' else "Cash on delivery" }}{% if payment %} · {{ status_badge(payment.status).label }}{% endif %}</dd>
+      </dl>
+      <a class="btn btn-outline-primary w-100" href="{{ url_for('orders.invoice', order_id=order.order_id) }}">Invoice</a>
+    </div>
+    <div class="panel">
+      <h2>Status history</h2>
+      {% set show_actor = false %}{% include "orders/_timeline.html" %}
+    </div>
+    {% if can_cancel %}
+    <div class="panel">
+      <h2>Cancel order</h2>
+      <form method="post" action="{{ url_for('orders.cancel', order_id=order.order_id) }}" data-confirm="Cancel order {{ order.order_number }}? This cannot be undone." novalidate>
+        {{ csrf() }}
+        <label for="reason" class="form-label">Reason <span class="optional">(optional)</span></label>
+        <input id="reason" name="reason" class="form-control mb-3" maxlength="255">
+        <button type="submit" class="btn btn-outline-danger w-100">Cancel order</button>
+      </form>
+    </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

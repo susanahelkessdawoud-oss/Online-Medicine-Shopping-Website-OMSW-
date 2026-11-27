@@ -1,0 +1,10 @@
+{% if rx %}
+  {% set rb = status_badge(rx.status) %}
+  <div class="rx-box rx-box--{{ rb.cls }}">
+    <h2>Prescription</h2>
+    <p><span class="badge status status--{{ rb.cls }}">{{ rb.label if rx.status != 'PENDING' else 'Pending review' }}</span>
+      <span class="meta">uploaded {{ rx.uploaded_at[:16] }} UTC</span></p>
+    {% if rx.status == 'REJECTED' and rx.review_note %}<p><strong>Reason:</strong> {{ rx.review_note }}</p>{% endif %}
+    <p><a href="{{ url_for('orders.prescription_file', prescription_id=rx.prescription_id) }}" target="_blank" rel="noopener">Open prescription file</a></p>
+  </div>
+{% endif %}

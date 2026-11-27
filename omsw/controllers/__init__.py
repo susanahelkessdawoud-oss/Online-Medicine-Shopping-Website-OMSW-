@@ -13,3 +13,6 @@ def register_blueprints(app):
     from . import cart, checkout
     app.register_blueprint(cart.bp)
     app.register_blueprint(checkout.bp)
+    from . import orders, admin_orders
+    app.register_blueprint(orders.bp)
+    app.register_blueprint(admin_orders.bp)

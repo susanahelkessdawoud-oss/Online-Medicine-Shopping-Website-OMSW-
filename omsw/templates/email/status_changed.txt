@@ -1,0 +1,16 @@
+Hello {{ name }},
+
+Your order {{ number }} is now: {{ label }}.
+{% if status == "CANCELLED" %}
+{% if reason %}Reason: {{ reason }}
+{% endif %}Any items have been returned to stock. If you paid by card, the amount is refunded to the same card.
+{% elif status == "CONFIRMED" %}
+The pharmacy has confirmed your order and is preparing it.
+{% elif status == "SHIPPED" %}
+Your order is on its way.
+{% elif status == "DELIVERED" %}
+Your order was delivered. Thank you for shopping with OMSW.
+{% endif %}
+Order details: {{ base_url }}/orders/{{ order_id }}
+
+OMSW — Online Medicine Shopping Website
