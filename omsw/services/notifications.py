@@ -19,3 +19,9 @@ def send(template: str, to: str, subject: str, **context) -> bool:
     if not ok:
         log.warning("Notification %s to %s was not delivered", template, to)
     return ok
+
+
+def send_after_commit(template: str, to: str, subject: str, **context):
+    """Queue an e-mail so it goes out only if the surrounding transaction commits."""
+    from ..db import after_commit
+    after_commit(lambda: send(template, to, subject, **context))

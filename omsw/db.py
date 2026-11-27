@@ -1,10 +1,13 @@
 """SQLite connection handling. One connection per request/app context."""
+import logging
 import os
 import sqlite3
 from contextlib import contextmanager
 from importlib import resources
 
 from flask import current_app, g
+
+log = logging.getLogger("omsw.db")
 
 
 def get_db() -> sqlite3.Connection:
@@ -30,18 +33,37 @@ def init_db():
     get_db().executescript(sql)
 
 
+def after_commit(callback):
+    """Run callback once the current transaction commits (dropped on rollback). Outside a transaction: run now."""
+    if get_db().in_transaction:
+        g.setdefault("_after_commit", []).append(callback)
+    else:
+        callback()
+
+
 @contextmanager
 def transaction():
-    """BEGIN IMMEDIATE takes the write lock at the start, so concurrent writers queue (NFR-006, NFR-027)."""
+    """One atomic unit of work (NFR-006). BEGIN IMMEDIATE takes the write lock up front, so concurrent writers
+    queue instead of interleaving (NFR-027). Re-entrant: an inner call joins the outer transaction."""
     conn = get_db()
+    if conn.in_transaction:
+        yield conn
+        return
     conn.execute("BEGIN IMMEDIATE")
+    g._after_commit = []
     try:
         yield conn
     except BaseException:
         conn.execute("ROLLBACK")
+        g._after_commit = []
         raise
-    else:
-        conn.execute("COMMIT")
+    conn.execute("COMMIT")
+    callbacks, g._after_commit = g._after_commit, []
+    for cb in callbacks:
+        try:
+            cb()
+        except Exception:                                 # noqa: BLE001 — never undo a committed change
+            log.exception("after-commit callback failed")
 
 
 def init_app(app):

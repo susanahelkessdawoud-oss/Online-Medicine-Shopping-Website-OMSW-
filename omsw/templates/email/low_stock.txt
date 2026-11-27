@@ -1,0 +1,7 @@
+Low-stock alert
+
+{{ name }} has {{ qty }} unit{{ "s" if qty != 1 }} left (reorder level {{ level }}).
+
+Restock it here: {{ base_url }}/admin/inventory
+
+OMSW — Online Medicine Shopping Website

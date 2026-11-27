@@ -1,0 +1,37 @@
+{% extends "admin/_base.html" %}
+{% from "_forms.html" import csrf %}
+{% block title %}Inventory{% endblock %}
+{% block admin %}
+<h1>Inventory</h1>
+<p class="meta">Low-stock rows are listed first. Restocking adds the received quantity and closes the alert once stock is above the reorder level.</p>
+{% if rows %}
+<div class="table-responsive">
+<table class="table align-middle inventory-table">
+  <thead><tr><th scope="col">Product</th><th scope="col" class="num">In stock</th><th scope="col" class="num">Reorder level</th><th scope="col">Expiry</th><th scope="col">Alert</th><th scope="col">Restock</th></tr></thead>
+  <tbody>
+  {% for r in rows %}
+    {% set low = r.quantity_in_stock <= r.reorder_level %}
+    {% set expired = r.expiry_date and r.expiry_date < today %}
+    {% set err = errors.get("qty" ~ r.product_id) %}
+    <tr{% if low %} class="row-low"{% endif %}>
+      <td>{{ r.name }}{% if not r.is_active %} <span class="meta">(removed)</span>{% endif %}{% if expired %} <span class="badge status status--cancelled">Expired</span>{% endif %}</td>
+      <td class="num">{{ r.quantity_in_stock }}</td>
+      <td class="num">{{ r.reorder_level }}</td>
+      <td>{{ r.expiry_date or "—" }}</td>
+      <td>{% if r.open_alert %}<span class="badge status status--awaiting">Alert open</span>{% else %}—{% endif %}</td>
+      <td>
+        <form method="post" action="{{ url_for('admin_inventory.restock', product_id=r.product_id) }}" class="restock-form" novalidate>
+          {{ csrf() }}
+          <label for="qty{{ r.product_id }}" class="visually-hidden">Received quantity for {{ r.name }}</label>
+          <input type="number" min="1" step="1" class="form-control form-control-sm{% if err %} is-invalid{% endif %}" id="qty{{ r.product_id }}" name="quantity" required{% if err %} aria-invalid="true" aria-describedby="qty{{ r.product_id }}-error"{% endif %}>
+          <button type="submit" class="btn btn-sm btn-outline-primary">Add</button>
+          {% if err %}<div id="qty{{ r.product_id }}-error" class="invalid-feedback d-block">{{ err }}</div>{% endif %}
+        </form>
+      </td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% else %}<p>No products yet.</p>{% endif %}
+{% endblock %}

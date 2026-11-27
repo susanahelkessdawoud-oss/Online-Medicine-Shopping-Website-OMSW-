@@ -10,6 +10,7 @@ from ..db import get_db, transaction
 from ..repositories.products import ProductRepository
 from ..repositories.settings import SettingsRepository
 from . import audit, validation
+from .alerts import check_low_stock
 from .validation import ValidationError
 
 PRODUCT_FIELDS = ("name", "category_id", "manufacturer", "description", "price", "dosage_form",
@@ -106,6 +107,7 @@ class ProductAdminService:
                             " VALUES (?, ?, ?, ?, ?)",
                             (pid, v["initial_stock"], v["reorder_level"], v["expiry_date"], clock.iso(clock.now())))
             audit.record(admin_id, "PRODUCT", pid, "CREATE", None, snapshot(self.products.find_by_id(pid)))
+            check_low_stock(self.db, pid)            # a new product can start at or below its reorder level
         return pid
 
     def update(self, product_id, form, upload, admin_id):
@@ -127,6 +129,7 @@ class ProductAdminService:
                             (v["reorder_level"], v["expiry_date"], clock.iso(clock.now()), product_id))
             after = self.products.find_by_id(product_id)
             audit.record(admin_id, "PRODUCT", product_id, "UPDATE", snapshot(before), snapshot(after))
+            check_low_stock(self.db, product_id)     # the reorder level may have changed
 
     def soft_delete(self, product_id, admin_id):
         """FR-067 / NFR-007: hidden from the store, never physically deleted."""

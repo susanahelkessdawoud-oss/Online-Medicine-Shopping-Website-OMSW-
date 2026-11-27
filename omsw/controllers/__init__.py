@@ -8,3 +8,5 @@ def register_blueprints(app):
     from . import admin
     app.register_blueprint(admin.bp)
     app.register_blueprint(admin.media)
+    from . import admin_inventory
+    app.register_blueprint(admin_inventory.bp)
