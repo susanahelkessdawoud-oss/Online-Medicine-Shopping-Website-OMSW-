@@ -14,6 +14,12 @@ def create_app(config_class=Config) -> Flask:
     from .adapters.notifier import build_notifier
     app.extensions["notifier"] = build_notifier(app.config)
 
+    from . import security
+    security.init_app(app)
+
+    from .controllers import register_blueprints
+    register_blueprints(app)
+
     from . import cli
     cli.init_app(app)
     return app

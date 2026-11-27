@@ -1,0 +1,18 @@
+{% set user = current_user() %}
+<ul class="navbar-nav ms-auto align-items-md-center">
+  {% if user and user.role == 'ADMIN' %}
+    <li class="nav-item"><a class="nav-link" href="/admin">Dashboard</a></li>
+  {% else %}
+    <li class="nav-item"><a class="nav-link" href="/">Shop</a></li>
+  {% endif %}
+  {% if user %}
+    <li class="nav-item">
+      <form method="post" action="{{ url_for('auth.logout') }}" class="d-inline">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button type="submit" class="btn btn-link nav-link">Log out</button>
+      </form>
+    </li>
+  {% else %}
+    <li class="nav-item"><a class="nav-link" href="{{ url_for('auth.login') }}">Log in</a></li>
+  {% endif %}
+</ul>
