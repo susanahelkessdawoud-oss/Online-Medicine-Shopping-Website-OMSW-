@@ -22,4 +22,10 @@ def create_app(config_class=Config) -> Flask:
 
     from . import cli
     cli.init_app(app)
+
+    from . import formatting
+    formatting.init_app(app)
+
+    from .controllers.errors import init_app as init_errors
+    init_errors(app)
     return app

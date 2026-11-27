@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Shop{% endblock %}
+{% block content %}
+<section class="hero">
+  <h1>Medicines and health products, delivered.</h1>
+  <p class="lead-muted">Prescription medicines are checked by our pharmacist before dispatch. Delivery costs 30 EGP and is free from 500 EGP.</p>
+  {% include "catalog/_search_form.html" %}
+</section>
+<section aria-labelledby="cat-h">
+  <h2 id="cat-h">Categories</h2>
+  {% if categories %}
+  <ul class="category-grid">
+    {% for c in categories %}
+      <li><a class="category-tile" href="{{ url_for('catalog.category', category_id=c.category_id) }}">
+        <span class="category-tile__name">{{ c.name }}</span>
+        {% if c.description %}<span class="category-tile__desc">{{ c.description }}</span>{% endif %}
+      </a></li>
+    {% endfor %}
+  </ul>
+  {% else %}
+  <p>The catalogue is being prepared. Check back soon.</p>
+  {% endif %}
+</section>
+{% endblock %}

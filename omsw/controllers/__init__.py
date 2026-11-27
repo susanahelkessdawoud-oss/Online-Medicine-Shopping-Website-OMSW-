@@ -3,3 +3,5 @@ def register_blueprints(app):
     app.register_blueprint(auth.bp)
     from . import account
     app.register_blueprint(account.bp)
+    from . import catalog
+    app.register_blueprint(catalog.bp)

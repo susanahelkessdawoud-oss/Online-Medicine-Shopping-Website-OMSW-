@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% from "_forms.html" import csrf %}
+{% block title %}{{ p.name }}{% endblock %}
+{% block content %}
+{% set av = availability(p) %}
+<nav aria-label="Breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="/">Shop</a></li><li class="breadcrumb-item"><a href="{{ url_for('catalog.category', category_id=p.category_id) }}">{{ p.category_name }}</a></li><li class="breadcrumb-item active" aria-current="page">{{ p.name }}</li></ol></nav>
+<div class="product-detail">
+  <div class="product-detail__media">
+    {% if p.image_url %}<img src="{{ p.image_url }}" alt="{{ p.name }}">{% else %}<span class="product-card__placeholder" aria-hidden="true">{{ p.dosage_form or "Medicine" }}</span>{% endif %}
+  </div>
+  <div class="product-detail__body">
+    <h1>{{ p.name }}</h1>
+    {% if p.requires_prescription %}<p><span class="badge badge-rx">Rx</span> <strong>Prescription required.</strong> You upload the prescription at checkout; the pharmacist approves it before the order is confirmed.</p>{% endif %}
+    <p class="price price--lg">{{ p.price|money }}</p>
+    <p class="stock stock--{{ av[1] }}">{{ av[0] }}</p>
+    <dl class="spec">
+      <dt>Manufacturer</dt><dd>{{ p.manufacturer or "—" }}</dd>
+      <dt>Dosage form</dt><dd>{{ p.dosage_form or "—" }}</dd>
+      <dt>Category</dt><dd>{{ p.category_name }}</dd>
+    </dl>
+    {% if p.description %}<p>{{ p.description }}</p>{% endif %}
+    {% block buy %}{% endblock %}
+  </div>
+</div>
+{% endblock %}

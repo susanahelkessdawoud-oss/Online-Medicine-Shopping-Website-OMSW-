@@ -1,0 +1,5 @@
+<form class="search-bar" role="search" action="{{ url_for('catalog.search') }}" method="get">
+  <label for="q" class="visually-hidden">Search medicines</label>
+  <input type="search" id="q" name="q" class="form-control" value="{{ q or '' }}" placeholder="Search by name, manufacturer or category" maxlength="100">
+  <button type="submit" class="btn btn-primary">Search</button>
+</form>

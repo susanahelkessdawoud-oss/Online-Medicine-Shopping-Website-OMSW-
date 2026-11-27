@@ -10,6 +10,7 @@ class Config:
     MAX_CONTENT_LENGTH = 6 * 1024 * 1024
     PRESCRIPTION_MAX_BYTES = 5 * 1024 * 1024            # TBD-03
     PRESCRIPTION_TYPES = {"image/jpeg": ".jpg", "image/png": ".png", "application/pdf": ".pdf"}
+    STORE_TIMEZONE = os.environ.get("OMSW_TIMEZONE", "Africa/Cairo")
     SESSION_IDLE_MINUTES = 30                            # FR-013
     LOCKOUT_ATTEMPTS = 5                                 # FR-011
     LOCKOUT_MINUTES = 15                                 # FR-011
