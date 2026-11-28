@@ -1,6 +1,6 @@
 ---
 name: omsw-verify
-description: Verify the OMSW (Online Medicine Shopping Website) against its SRS v2.0 requirements with evidence. Runs every unit, integration and headless-Chrome test, measures business-logic coverage, maps each result to FR-001..FR-082 and NFR-001..NFR-033, and regenerates docs/verification/REQUIREMENTS_CHECKLIST.md. Use this before claiming any OMSW feature, fix or task is done, before committing or opening a PR, when asked "does it meet the requirements", "is FR-0xx implemented", "run the tests", "verify", or when a requirement or test is added or changed — even if the user only asks to "check" or "test" the project.
+description: Verify the OMSW (Online Medicine Shopping Website) against its SRS v2.1 requirements with evidence. Runs every unit, integration and headless-Chrome test, measures business-logic coverage, maps each result to FR-001..FR-082 and NFR-001..NFR-033, and regenerates docs/verification/REQUIREMENTS_CHECKLIST.md. Use this before claiming any OMSW feature, fix or task is done, before committing or opening a PR, when asked "does it meet the requirements", "is FR-0xx implemented", "run the tests", "verify", or when a requirement or test is added or changed — even if the user only asks to "check" or "test" the project.
 ---
 
 # OMSW requirement verification
@@ -42,7 +42,7 @@ When reporting to the user, quote the summary line and any non-Verified items wi
 
 ## Keep the map honest
 
-The requirement → test map is `references/requirements.json` (requirement text copied from SRS v2.0).
+The requirement → test map is `references/requirements.json` (requirement text copied from SRS v2.1).
 
 - New or changed requirement: add or update its entry, with `kind` one of `automated`, `partial`, `deviation`,
   `deployment`, `not-verified`, `coverage`, the test keys (`file_stem::test_name`, e.g.

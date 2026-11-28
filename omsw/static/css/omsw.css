@@ -224,7 +224,7 @@ code.json { font-size: .75rem; white-space: pre-wrap; word-break: break-word; co
 
 /* ---- invoice --------------------------------------------------------------------------------- */
 .invoice-page { background: var(--surface); }
-.invoice { max-width: 52rem; margin: 0 auto; padding: calc(var(--step) * 5) calc(var(--step) * 3); }
+.invoice { width: 100%; max-width: 52rem; margin: 0 auto; padding: calc(var(--step) * 5) calc(var(--step) * 3); }
 .invoice__head { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 1px solid var(--rule-strong); padding-bottom: calc(var(--step) * 2); margin-bottom: calc(var(--step) * 3); }
 .invoice__brand { font-size: 1.75rem; font-weight: 700; letter-spacing: -0.04em; margin: 0; }
 .invoice__id h1 { font-size: 2rem; margin: 0 0 4px; }
@@ -237,6 +237,9 @@ code.json { font-size: .75rem; white-space: pre-wrap; word-break: break-word; co
 }
 
 /* ---- responsive (NFR-032: usable from 360 px) ------------------------------------------------ */
+/* Wide tables scroll inside their own box. position: relative keeps absolutely positioned descendants (Bootstrap
+   .visually-hidden labels) inside that box; otherwise they extend the page and cause horizontal scrolling. */
+.table-responsive { position: relative; }
 @media (max-width: 991.98px) {
   .cart-layout, .checkout-layout, .product-detail, .form-grid, .review__body { grid-template-columns: minmax(0, 1fr); gap: calc(var(--step) * 3); }
   .admin-shell { grid-template-columns: minmax(0, 1fr); gap: calc(var(--step) * 2); }
@@ -250,6 +253,8 @@ code.json { font-size: .75rem; white-space: pre-wrap; word-break: break-word; co
   main.page { padding-top: calc(var(--step) * 3); }
   .cart-line { grid-template-columns: minmax(0, 1fr) auto; }
   .cart-line__qty { grid-column: 1; }
+  .invoice { padding: calc(var(--step) * 3) calc(var(--step) * 2); }
+  .invoice__head { flex-wrap: wrap; gap: calc(var(--step) * 2); }
   .invoice__parties { grid-template-columns: 1fr; }
   .search-bar { flex-direction: column; }
   .spec { grid-template-columns: minmax(0, 1fr); gap: 2px; }

@@ -137,6 +137,35 @@ def test_cart_and_checkout_fit_360px(browser, live):
     ctx.close()
 
 
+def _overflow(pg):
+    return pg.evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth")
+
+
+def test_order_invoice_and_admin_pages_fit_360px(browser, live):
+    """NFR-032: no page-level horizontal scrolling at 360 px on order, invoice and admin pages (wide tables scroll
+    inside their own container)."""
+    wide = {}
+    ctx = browser.new_context(base_url=live["url"], viewport={"width": 360, "height": 740})
+    pg = ctx.new_page()
+    log_in(pg, "mona@example.com", "Secure123")
+    pg.goto("/orders")
+    order_path = pg.get_by_role("link", name=re.compile(r"OMS-\d{4}-\d{6}")).first.get_attribute("href")
+    for path in (order_path, order_path + "/invoice", "/orders"):
+        pg.goto(path)
+        wide[path] = _overflow(pg)
+    ctx.close()
+    ctx = browser.new_context(base_url=live["url"], viewport={"width": 360, "height": 740})
+    pg = ctx.new_page()
+    log_in(pg, "admin@example.com", "Admin1234")
+    order_id = order_path.rsplit("/", 1)[1]
+    for path in ("/admin", "/admin/products", "/admin/categories", "/admin/orders", f"/admin/orders/{order_id}",
+                 "/admin/prescriptions", "/admin/inventory", "/admin/users", "/admin/settings", "/admin/audit"):
+        pg.goto(path)
+        wide[path] = _overflow(pg)
+    ctx.close()
+    assert {p: px for p, px in wide.items() if px > 0} == {}
+
+
 @pytest.mark.parametrize("path", ["/login", "/register", "/forgot-password", "/search"])
 def test_every_form_control_has_a_label(page, path):
     page.goto(path)

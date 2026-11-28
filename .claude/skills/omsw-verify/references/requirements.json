@@ -1146,7 +1146,8 @@
    "kind": "partial",
    "tests": [
     "e2e/test_journeys::test_no_horizontal_scroll_at_360px",
-    "e2e/test_journeys::test_cart_and_checkout_fit_360px"
+    "e2e/test_journeys::test_cart_and_checkout_fit_360px",
+    "e2e/test_journeys::test_order_invoice_and_admin_pages_fit_360px"
    ],
    "note": "Verified in headless Chrome (desktop and 360 px). Edge, Firefox and Safari are not available in this environment."
   },
