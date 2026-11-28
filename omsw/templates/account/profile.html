@@ -1,8 +1,33 @@
 {% extends "base.html" %}
 {% from "_forms.html" import field, csrf %}
+{% from "_icons.html" import icon %}
 {% block title %}My account{% endblock %}
 {% block content %}
-<h1>My account</h1>
+<section class="account-hero" aria-labelledby="welcome-h">
+  <div>
+    <p class="eyebrow">My account</p>
+    <h1 id="welcome-h">Welcome back, {{ user.full_name.split(' ')[0] }}</h1>
+    <p class="meta">Manage your orders, profile and delivery addresses.</p>
+  </div>
+  <ul class="stat-row stat-row--compact">
+    <li class="stat"><a href="/orders"><span class="stat__icon">{{ icon("package") }}</span><span class="stat__value" data-stat="orders-total">{{ summary.total }}</span><span class="stat__label">Total orders</span></a></li>
+    <li class="stat"><a href="/orders"><span class="stat__icon">{{ icon("clock") }}</span><span class="stat__value" data-stat="orders-open">{{ summary.open }}</span><span class="stat__label">Open orders</span></a></li>
+    <li class="stat"><a href="{{ url_for('cart.view') }}"><span class="stat__icon">{{ icon("cart") }}</span><span class="stat__value">{{ cart_count() }}</span><span class="stat__label">Items in cart</span></a></li>
+  </ul>
+</section>
+<section class="panel" aria-labelledby="recent-h">
+  <div class="section__head"><h2 id="recent-h">Recent orders</h2><a href="/orders">View all {{ icon("chevron") }}</a></div>
+  {% if summary.recent %}
+  <div class="table-responsive">
+  <table class="table">
+    <thead><tr><th scope="col">Order</th><th scope="col">Date</th><th scope="col">Status</th><th scope="col" class="num">Total</th></tr></thead>
+    <tbody>{% for o in summary.recent %}{% set b = status_badge(o.status) %}<tr><td><a href="/orders/{{ o.order_id }}">{{ o.order_number }}</a></td><td>{{ o.order_date[:10] }}</td><td><span class="badge status status--{{ b.cls }}">{{ b.label }}</span></td><td class="num">{{ o.total_amount|money }}</td></tr>{% endfor %}</tbody>
+  </table>
+  </div>
+  {% else %}
+  <p>You have not placed any orders yet. <a href="/">Start shopping</a></p>
+  {% endif %}
+</section>
 <div class="row g-4">
   <section class="col-lg-6" aria-labelledby="profile-h">
     <div class="panel">

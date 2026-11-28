@@ -48,6 +48,11 @@ class ProductRepository:
             sql += " AND i.quantity_in_stock > 0"
         return self.db.execute(sql + " ORDER BY p.name LIMIT 200", params).fetchall()
 
+    def featured(self, today, limit):
+        """Newest sellable products that are in stock (storefront "Featured medicines")."""
+        return self.db.execute(BASE + " WHERE" + SELLABLE + " AND i.quantity_in_stock > 0 ORDER BY p.product_id DESC LIMIT ?",
+                               (today.isoformat(), limit)).fetchall()
+
     def find_sellable(self, product_id, today):
         return self.db.execute(BASE + " WHERE p.product_id = ? AND" + SELLABLE, (product_id, today.isoformat())).fetchone()
 

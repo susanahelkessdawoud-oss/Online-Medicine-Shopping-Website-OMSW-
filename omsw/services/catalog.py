@@ -50,5 +50,8 @@ class CatalogService:
         keyword = (keyword or "").strip()[:100]
         return self.products.search_active(keyword, category_id, in_stock_only, today())
 
+    def featured(self, limit=8):
+        return self.products.featured(today(), limit)
+
     def product(self, product_id):
         return self.products.find_sellable(product_id, today())

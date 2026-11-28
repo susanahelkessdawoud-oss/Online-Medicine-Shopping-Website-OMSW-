@@ -190,3 +190,17 @@ def test_customer_cannot_use_admin_order_endpoints(app, cust, shop):
     r = post_form(cust["client"], f"/admin/orders/{oid}/status", {"status": "CONFIRMED"}, get_url="/orders")
     assert r.status_code == 403
     assert q(app, "SELECT status FROM orders")[0][0] == "PENDING"
+
+
+def test_my_account_dashboard_shows_order_counts_and_recent_orders(app, cust, shop, admin):
+    """Customer dashboard on My account: total and open orders, and the three most recent orders."""
+    ids = [place(cust, shop["para"]) for _ in range(4)]
+    set_status(admin, ids[0], "CONFIRMED")
+    set_status(admin, ids[0], "SHIPPED")
+    set_status(admin, ids[0], "DELIVERED")
+    html = cust["client"].get("/account").get_data(as_text=True)
+    numbers = [q(app, "SELECT order_number FROM orders WHERE order_id = ?", i)[0][0] for i in ids]
+    assert 'data-stat="orders-total">4<' in html and 'data-stat="orders-open">3<' in html
+    for n in numbers[1:]:
+        assert n in html
+    assert numbers[0] not in html                                        # only the three most recent

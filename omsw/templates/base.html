@@ -1,4 +1,4 @@
-<!doctype html>
+{% from "_icons.html" import icon %}<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -11,13 +11,21 @@
 <body>
 <a class="visually-hidden-focusable skip-link" href="#main">Skip to content</a>
 <header class="site-header">
-  <nav class="navbar navbar-expand-md" aria-label="Main">
+  <nav class="navbar navbar-expand-lg" aria-label="Main">
     <div class="container">
-      <a class="navbar-brand" href="/">OMSW<span class="brand-sub">pharmacy</span></a>
+      <a class="navbar-brand" href="/"><span class="brand-mark">{{ icon("pill") }}</span><span class="brand-name">OMSW</span><span class="brand-sub">pharmacy</span></a>
       <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav" aria-controls="nav" aria-expanded="false" aria-label="Toggle navigation">
         <span class="navbar-toggler-icon"></span>
       </button>
       <div class="collapse navbar-collapse" id="nav">
+        {% set _u = current_user() %}
+        {% if not _u or _u.role != 'ADMIN' %}
+        <form class="header-search" role="search" action="{{ url_for('catalog.search') }}" method="get">
+          <label for="site-q" class="visually-hidden">Search medicines</label>
+          {{ icon("search", "header-search__icon") }}
+          <input type="search" id="site-q" name="q" class="form-control" placeholder="Search medicines…" maxlength="100">
+        </form>
+        {% endif %}
         {% block nav %}{% include "_nav.html" %}{% endblock %}
       </div>
     </div>
@@ -32,8 +40,16 @@
   {% block content %}{% endblock %}
 </main>
 <footer class="site-footer">
-  <div class="container">
-    <p>OMSW — Online Medicine Shopping Website. Prescription medicines are dispensed only after a pharmacist approves the prescription.</p>
+  <div class="container site-footer__grid">
+    <div>
+      <p class="site-footer__brand"><span class="brand-mark">{{ icon("pill") }}</span> OMSW pharmacy</p>
+      <p>Online Medicine Shopping Website. Prescription medicines are dispensed only after a pharmacist approves the prescription.</p>
+    </div>
+    <ul class="site-footer__facts">
+      <li>{{ icon("shield") }} Pharmacist-checked prescriptions</li>
+      <li>{{ icon("truck") }} Delivery to your address</li>
+      <li>{{ icon("lock") }} Card numbers are never stored</li>
+    </ul>
   </div>
 </footer>
 <script src="{{ url_for('static', filename='vendor/bootstrap-5.3.9/js/bootstrap.bundle.min.js') }}"></script>

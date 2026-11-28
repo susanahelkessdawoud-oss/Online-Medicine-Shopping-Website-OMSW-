@@ -4,6 +4,7 @@ from flask import Blueprint, abort, flash, g, redirect, render_template, request
 from ..repositories.users import UserRepository
 from ..security import log_out, role_required
 from ..services.accounts import AccountService
+from ..services.order_queries import OrderQueries
 from ..services.validation import ValidationError
 
 bp = Blueprint("account", __name__, url_prefix="/account")
@@ -12,7 +13,7 @@ bp = Blueprint("account", __name__, url_prefix="/account")
 def _page(errors=None, status=200, form=None):
     uid = g.user["user_id"]
     return render_template("account/profile.html", user=g.user, addresses=UserRepository().addresses(uid),
-                           errors=errors or {}, form=form or {}), status
+                           summary=OrderQueries().customer_summary(uid), errors=errors or {}, form=form or {}), status
 
 
 @bp.route("", methods=["GET", "POST"])

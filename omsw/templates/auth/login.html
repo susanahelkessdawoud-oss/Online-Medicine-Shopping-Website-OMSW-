@@ -2,7 +2,8 @@
 {% from "_forms.html" import csrf %}
 {% block title %}Log in{% endblock %}
 {% block content %}
-<section class="narrow">
+<section class="narrow auth-card">
+  <nav class="auth-tabs" aria-label="Log in or register"><a href="{{ url_for('auth.login') }}" aria-current="page">Log in</a><a href="{{ url_for('auth.register') }}">Register</a></nav>
   <h1>Log in</h1>
   {% if expired %}<div class="alert alert-info" role="status">Your session ended after 30 minutes without activity. Log in again to continue.</div>{% endif %}
   {% if error %}<div class="alert alert-danger" role="alert">{{ error }}</div>{% endif %}

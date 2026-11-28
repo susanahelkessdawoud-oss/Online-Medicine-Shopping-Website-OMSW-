@@ -20,7 +20,7 @@
         <form method="post" action="{{ url_for('cart.update', product_id=l.product_id) }}" class="cart-line__qty" novalidate>
           {{ csrf() }}
           <label for="qty-{{ l.product_id }}" class="visually-hidden">Quantity of {{ l.name }}</label>
-          <input type="number" id="qty-{{ l.product_id }}" name="quantity" value="{{ l.quantity }}" min="1" max="{{ max_qty }}" step="1" class="form-control form-control-sm">
+          <input type="number" id="qty-{{ l.product_id }}" name="quantity" value="{{ l.quantity }}" min="1" max="{{ max_qty }}" step="1" class="form-control form-control-sm" data-stepper>
           <button type="submit" class="btn btn-sm btn-outline-primary">Update</button>
         </form>
         <div class="cart-line__total num">{{ l.line_total|money }}</div>

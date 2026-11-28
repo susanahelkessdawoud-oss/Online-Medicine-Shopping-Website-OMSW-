@@ -103,3 +103,30 @@ def test_home_shows_delivery_terms_from_settings(app, client):
         db.execute("UPDATE settings SET setting_value = '400' WHERE setting_key = 'free_delivery_threshold'")
     html = client.get("/").get_data(as_text=True)
     assert "25.00 EGP" in html and "400.00 EGP" in html and "30 EGP" not in html
+
+
+def test_home_features_sellable_in_stock_products_with_add_to_cart(client, catalog):
+    """Home page "Featured medicines": active, unexpired products that are in stock, each with an Add to cart form."""
+    html = text(client.get("/"))
+    assert "Featured medicines" in html
+    assert "Paracetamol 500 mg" in html and "Vitamin C 1000 mg" in html
+    for gone in ("Expired Aspirin", "Hidden Ibuprofen", "Amoxicillin 500 mg"):   # expired, inactive, out of stock
+        assert gone not in html
+    assert f'action="/cart/add/{catalog["para"]}"' in html
+
+
+def test_product_cards_offer_add_to_cart_only_when_in_stock(client, catalog):
+    html = text(client.get(f"/category/{catalog['pain']}"))
+    assert f'action="/cart/add/{catalog["para"]}"' in html
+    assert f'action="/cart/add/{catalog["amox"]}"' not in html          # out of stock: no button
+
+
+def test_product_quantity_limit_comes_from_settings(app, client, catalog):
+    """FR-082: the quantity field's maximum is the smaller of stock and the max_qty_per_product setting."""
+    from omsw.db import get_db
+    with app.app_context():
+        db = get_db()
+        db.execute("UPDATE settings SET setting_value = '3' WHERE setting_key = 'max_qty_per_product'")
+        db.commit()
+    assert 'max="3"' in text(client.get(f"/product/{catalog['para']}"))     # 50 in stock, setting 3
+    assert 'max="3"' in text(client.get(f"/product/{catalog['vitc']}"))     # 5 in stock, setting 3

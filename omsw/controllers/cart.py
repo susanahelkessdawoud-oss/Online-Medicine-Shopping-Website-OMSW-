@@ -37,7 +37,7 @@ def add(product_id):
         message = (f"You can order at most {exc.allowed} of this product ({exc.reason})."
                    if isinstance(exc, QuantityExceeded) else exc.errors["quantity"])
         p = CatalogService().product(product_id)
-        return render_template("catalog/product.html", p=p, cart_error=message), 400
+        return render_template("catalog/product.html", p=p, cart_error=message, max_qty=CartService().max_qty), 400
     flash(f"{product['name']} added to your cart.", "success")
     return redirect(request.form.get("return_to") if request.form.get("return_to") == "/cart" else url_for("cart.view"))
 

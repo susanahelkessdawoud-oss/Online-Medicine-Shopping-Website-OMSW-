@@ -2,7 +2,8 @@
 {% from "_forms.html" import field, csrf %}
 {% block title %}Create account{% endblock %}
 {% block content %}
-<section class="narrow">
+<section class="narrow auth-card">
+  <nav class="auth-tabs" aria-label="Log in or register"><a href="{{ url_for('auth.login') }}">Log in</a><a href="{{ url_for('auth.register') }}" aria-current="page">Register</a></nav>
   <h1>Create an account</h1>
   <p class="lead-muted">You need an account to order. We will e-mail you a link to activate it.</p>
   {% if errors %}<div class="alert alert-danger" role="alert">Check the highlighted fields.</div>{% endif %}

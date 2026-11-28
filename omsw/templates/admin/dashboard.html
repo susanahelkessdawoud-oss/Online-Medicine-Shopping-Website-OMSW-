@@ -1,15 +1,16 @@
 {% extends "admin/_base.html" %}
+{% from "_icons.html" import icon %}
 {% block title %}Dashboard{% endblock %}
 {% block admin %}
 <h1>Dashboard</h1>
 <ul class="stat-row">
-  <li class="stat"><a href="/admin/prescriptions"><span class="stat__value">{{ pending_rx }}</span><span class="stat__label">Prescriptions to review</span></a></li>
-  <li class="stat"><a href="/admin/orders?status=PENDING"><span class="stat__value">{{ counts.get('PENDING', 0) }}</span><span class="stat__label">Orders to confirm</span></a></li>
-  <li class="stat"><a href="/admin/orders?status=CONFIRMED"><span class="stat__value">{{ counts.get('CONFIRMED', 0) }}</span><span class="stat__label">Orders to ship</span></a></li>
-  <li class="stat"><a href="/admin/inventory"><span class="stat__value">{{ alerts|length }}</span><span class="stat__label">Low-stock alerts</span></a></li>
+  <li class="stat"><a href="/admin/prescriptions"><span class="stat__icon">{{ icon("rx") }}</span><span class="stat__value">{{ pending_rx }}</span><span class="stat__label">Prescriptions to review</span></a></li>
+  <li class="stat"><a href="/admin/orders?status=PENDING"><span class="stat__icon">{{ icon("clock") }}</span><span class="stat__value">{{ counts.get('PENDING', 0) }}</span><span class="stat__label">Orders to confirm</span></a></li>
+  <li class="stat"><a href="/admin/orders?status=CONFIRMED"><span class="stat__icon">{{ icon("truck") }}</span><span class="stat__value">{{ counts.get('CONFIRMED', 0) }}</span><span class="stat__label">Orders to ship</span></a></li>
+  <li class="stat"><a href="/admin/inventory"><span class="stat__icon">{{ icon("alert") }}</span><span class="stat__value">{{ alerts|length }}</span><span class="stat__label">Low-stock alerts</span></a></li>
 </ul>
 <div class="row g-4">
-  <section class="col-lg-6" aria-labelledby="alerts-h">
+  <section class="col-xxl-6 col-12" aria-labelledby="alerts-h">
     <div class="panel">
       <h2 id="alerts-h">Low-stock alerts</h2>
       {% if alerts %}
@@ -22,7 +23,7 @@
       {% else %}<p>No open alerts. Every product is above its reorder level.</p>{% endif %}
     </div>
   </section>
-  <section class="col-lg-6" aria-labelledby="recent-h">
+  <section class="col-xxl-6 col-12" aria-labelledby="recent-h">
     <div class="panel">
       <h2 id="recent-h">Latest orders</h2>
       {% if recent %}

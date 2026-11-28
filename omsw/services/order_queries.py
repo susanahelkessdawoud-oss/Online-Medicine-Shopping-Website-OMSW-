@@ -17,6 +17,12 @@ class OrderQueries:
             "SELECT o.*, (SELECT SUM(quantity) FROM order_items WHERE order_id = o.order_id) AS units"
             " FROM orders o WHERE user_id = ? ORDER BY o.order_date DESC, o.order_id DESC", (user_id,)).fetchall()
 
+    def customer_summary(self, user_id, recent=3):
+        """Customer dashboard: number of orders, number still open, and the most recent orders."""
+        orders = self.for_customer(user_id)
+        open_orders = [o for o in orders if o["status"] not in ("DELIVERED", "CANCELLED")]
+        return {"total": len(orders), "open": len(open_orders), "recent": orders[:recent]}
+
     def search(self, status=None, date_from=None, date_to=None, customer=None, limit=300):
         sql = ("SELECT o.*, u.full_name, u.email, (SELECT status FROM prescriptions WHERE order_id = o.order_id) AS rx_status"
                " FROM orders o JOIN users u USING(user_id) WHERE 1 = 1")

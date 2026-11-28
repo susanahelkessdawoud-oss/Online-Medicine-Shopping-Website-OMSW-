@@ -1,6 +1,7 @@
 """Storefront controller: home, categories, search, product details (UC-03, UC-04, UC-05)."""
 from flask import Blueprint, abort, redirect, render_template, request, url_for
 
+from ..services.cart import CartService
 from ..services.catalog import CatalogService
 
 bp = Blueprint("catalog", __name__)
@@ -9,7 +10,8 @@ bp = Blueprint("catalog", __name__)
 @bp.route("/")
 def home():
     svc = CatalogService()
-    return render_template("catalog/home.html", categories=svc.categories(), delivery=svc.delivery_terms())
+    return render_template("catalog/home.html", categories=svc.categories(), delivery=svc.delivery_terms(),
+                           featured=svc.featured())
 
 
 @bp.route("/favicon.ico")
@@ -43,4 +45,4 @@ def product(product_id):
     p = CatalogService().product(product_id)
     if p is None:
         return render_template("catalog/unavailable.html"), 404
-    return render_template("catalog/product.html", p=p)
+    return render_template("catalog/product.html", p=p, max_qty=CartService().max_qty)

@@ -40,3 +40,26 @@ window.addEventListener("pageshow", function (event) {
     form.querySelectorAll('[type="submit"]').forEach(function (button) { button.disabled = false; });
   });
 });
+
+// Quantity stepper: number inputs marked data-stepper get − and + buttons. Without JavaScript the plain number input
+// still works; the server validates every quantity either way.
+document.querySelectorAll("input[type=number][data-stepper]").forEach(function (input) {
+  var wrap = document.createElement("div");
+  wrap.className = "qty-stepper";
+  input.parentNode.insertBefore(wrap, input);
+  function button(label, delta, path) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.setAttribute("aria-label", label);
+    b.innerHTML = '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="' + path + '"/></svg>';
+    b.addEventListener("click", function () {
+      var min = Number(input.min || 1), max = Number(input.max || 999), value = Number(input.value || min) + delta;
+      input.value = Math.min(max, Math.max(min, value));
+      input.dispatchEvent(new Event("change", { bubbles: true }));
+    });
+    return b;
+  }
+  wrap.appendChild(button("Remove one", -1, "M5 12h14"));
+  wrap.appendChild(input);
+  wrap.appendChild(button("Add one", 1, "M12 5v14M5 12h14"));
+});
