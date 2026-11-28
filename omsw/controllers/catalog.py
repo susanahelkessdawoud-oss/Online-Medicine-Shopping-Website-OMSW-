@@ -8,7 +8,8 @@ bp = Blueprint("catalog", __name__)
 
 @bp.route("/")
 def home():
-    return render_template("catalog/home.html", categories=CatalogService().categories())
+    svc = CatalogService()
+    return render_template("catalog/home.html", categories=svc.categories(), delivery=svc.delivery_terms())
 
 
 @bp.route("/favicon.ico")

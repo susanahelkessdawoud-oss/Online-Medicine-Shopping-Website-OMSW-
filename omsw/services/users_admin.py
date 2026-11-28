@@ -14,11 +14,12 @@ FROM users u WHERE u.role = 'CUSTOMER'
 """
 
 SETTINGS = {
-    # key: (label, kind, minimum)
-    "delivery_fee": ("Delivery fee (EGP)", "money", Decimal("0")),
-    "free_delivery_threshold": ("Free delivery from subtotal (EGP)", "money", Decimal("0")),
-    "default_reorder_level": ("Default reorder level (units)", "int", 0),
-    "max_qty_per_product": ("Maximum units per product per order", "int", 1),
+    # key: (label, kind, minimum, maximum)
+    "delivery_fee": ("Delivery fee (EGP)", "money", Decimal("0"), Decimal("100000")),
+    "free_delivery_threshold": ("Free delivery from subtotal (EGP)", "money", Decimal("0"), Decimal("100000000")),
+    "default_reorder_level": ("Default reorder level (units)", "int", 0, 100000),
+    # BR-4: at most 10; the cart_items CHECK constraint enforces the same ceiling.
+    "max_qty_per_product": ("Maximum units per product per order (1-10)", "int", 1, 10),
 }
 
 
@@ -63,7 +64,7 @@ class UserAdminService:
 
     def update_settings(self, form, admin_id):
         errors, values = {}, {}
-        for key, (label, kind, minimum) in SETTINGS.items():
+        for key, (label, kind, minimum, maximum) in SETTINGS.items():
             raw = (form.get(key) or "").strip()
             try:
                 if kind == "int":
@@ -72,13 +73,13 @@ class UserAdminService:
                     value = int(raw)
                 else:
                     value = Decimal(raw).quantize(Decimal("0.01"))
-                if value < minimum:
+                if value < minimum or value > maximum:
                     raise ValueError
                 # store "30" rather than "30.00" so the defaults and edited values look the same
                 values[key] = str(int(value)) if value == int(value) else str(value)
             except (ValueError, InvalidOperation):
-                errors[key] = (f"Enter a whole number of at least {minimum}." if kind == "int"
-                               else "Enter an amount of 0 or more, for example 30 or 29.50.")
+                errors[key] = (f"Enter a whole number from {minimum} to {maximum}." if kind == "int"
+                               else f"Enter an amount from 0 to {maximum}, for example 30 or 29.50.")
         if errors:
             raise ValidationError(errors)
         repo = SettingsRepository(self.db)

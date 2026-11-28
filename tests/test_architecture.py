@@ -24,11 +24,12 @@ def test_templates_contain_no_business_rules():
 
 
 def test_services_use_gateway_and_notifier_only_through_interfaces():
-    """NFR-031: no service imports smtplib or a concrete gateway/notifier class."""
+    """NFR-031 and CLAUDE.md: services never import concrete adapters (gateway, notifier, file stores)."""
     bad = []
     for p in (PKG / "services").glob("*.py"):
         text = p.read_text()
-        if re.search(r"import smtplib|SimulatedGateway|SmtpNotifier|OutboxNotifier", text):
+        if re.search(r"import smtplib|SimulatedGateway|SmtpNotifier|OutboxNotifier|PrescriptionStore|ProductImageStore",
+                     text):
             bad.append(p.name)
     assert bad == []
 

@@ -86,7 +86,8 @@
    "text": "The system shall open the storefront after a customer log-in and the admin dashboard after an admin log-in.",
    "kind": "automated",
    "tests": [
-    "test_accounts::test_customer_login_opens_storefront_and_admin_login_opens_dashboard"
+    "test_accounts::test_customer_login_opens_storefront_and_admin_login_opens_dashboard",
+    "test_security::test_login_next_keeps_same_site_path"
    ]
   },
   {
@@ -111,7 +112,8 @@
    "kind": "automated",
    "tests": [
     "test_accounts::test_five_failures_lock_for_15_minutes",
-    "test_accounts::test_success_resets_failure_counter"
+    "test_accounts::test_success_resets_failure_counter",
+    "test_accounts::test_parallel_failed_logins_still_lock_the_account"
    ]
   },
   {
@@ -264,7 +266,8 @@
    "kind": "automated",
    "tests": [
     "test_cart::test_guest_add_to_cart_goes_to_login_and_back",
-    "e2e/test_journeys::test_guest_registers_verifies_and_orders_with_cash"
+    "e2e/test_journeys::test_guest_registers_verifies_and_orders_with_cash",
+    "test_security::test_login_next_keeps_same_site_path"
    ]
   },
   {
@@ -285,7 +288,8 @@
    "tests": [
     "test_cart::test_quantity_above_stock_refused_with_available_quantity",
     "test_cart::test_quantity_above_ten_refused",
-    "test_cart::test_invalid_quantity_refused"
+    "test_cart::test_invalid_quantity_refused",
+    "test_admin_users::test_max_units_setting_cannot_exceed_ten"
    ]
   },
   {
@@ -809,7 +813,8 @@
     "test_schema::test_default_settings",
     "test_cart::test_delivery_settings_are_read_from_database",
     "test_admin_products::test_reorder_level_defaults_from_settings",
-    "test_admin_users::test_settings_page_updates_values"
+    "test_admin_users::test_settings_page_updates_values",
+    "test_catalog::test_home_shows_delivery_terms_from_settings"
    ]
   },
   {
@@ -955,7 +960,8 @@
    "tests": [
     "test_catalog::test_search_input_is_treated_as_text",
     "test_admin_products::test_invalid_product_is_not_saved",
-    "test_security::test_post_without_csrf_is_rejected"
+    "test_security::test_post_without_csrf_is_rejected",
+    "test_security::test_login_next_cannot_redirect_off_site"
    ]
   },
   {
@@ -1119,7 +1125,8 @@
    "tests": [
     "test_cart::test_delivery_settings_are_read_from_database",
     "test_admin_users::test_settings_page_updates_values",
-    "test_admin_users::test_settings_validation"
+    "test_admin_users::test_settings_validation",
+    "test_admin_users::test_max_units_setting_cannot_exceed_ten"
    ]
   },
   {

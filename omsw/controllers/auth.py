@@ -14,10 +14,15 @@ def home_for(user):
 
 
 def _safe_next(target):
-    # Only same-site relative paths, so the log-in page cannot be used as an open redirect.
-    if target and target.startswith("/") and not target.startswith("//") and "\\" not in target:
-        return target
-    return None
+    """Only a same-site path may follow log-in, so the page cannot be used as an open redirect.
+    Browsers drop tabs/newlines and treat a backslash like a slash, so any of those (or a host part) is refused."""
+    from urllib.parse import urlsplit
+    if not target or not target.startswith("/") or any(c.isspace() or ord(c) < 32 or c == "\\" for c in target):
+        return None
+    parts = urlsplit(target)
+    if parts.scheme or parts.netloc or target.startswith("//"):
+        return None
+    return target
 
 
 @bp.route("/register", methods=["GET", "POST"])

@@ -109,3 +109,10 @@ def test_settings_validation(app, admin, key, value):
     assert r.status_code == 400 and f'id="{key}-error"' in r.get_data(as_text=True)
     with app.app_context():
         assert get_db().execute("SELECT setting_value FROM settings WHERE setting_key = 'delivery_fee'").fetchone()[0] == "30"
+
+
+def test_max_units_setting_cannot_exceed_ten(app, admin):
+    """Code review PR #1: BR-4 caps a cart line at 10 (schema CHECK); a higher setting made add-to-cart fail with 500."""
+    r = post_form(admin, "/admin/settings", {"delivery_fee": "30", "free_delivery_threshold": "500",
+                                            "default_reorder_level": "10", "max_qty_per_product": "20"})
+    assert r.status_code == 400 and 'id="max_qty_per_product-error"' in r.get_data(as_text=True)

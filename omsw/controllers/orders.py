@@ -1,7 +1,7 @@
 """Customer orders: list, details, invoice, cancellation, prescription file (UC-08, UC-09, UC-16; NFR-013, NFR-016)."""
 from flask import Blueprint, Response, abort, flash, g, redirect, render_template, request, url_for
 
-from ..adapters.file_storage import StorageError
+from ..filetypes import StorageError
 from ..security import login_required, role_required
 from ..services.lifecycle import InvalidTransition, OrderLifecycle
 from ..services.order_queries import OrderQueries

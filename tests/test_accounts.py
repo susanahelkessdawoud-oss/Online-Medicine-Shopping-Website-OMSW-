@@ -254,3 +254,24 @@ def test_email_failure_does_not_roll_back_registration(app, client):
     r = post_form(client, "/register", REG)
     assert r.status_code == 302
     assert user_row(app, "mona@example.com") is not None
+
+
+def test_parallel_failed_logins_still_lock_the_account(app):
+    """Code review PR #1: the failure counter was read-then-written, so parallel guesses only counted once."""
+    import threading
+    make_user(app)
+    clients = [app.test_client() for _ in range(12)]
+    tokens = [re.search(r'name="csrf_token" value="([^"]+)"', c.get("/login").get_data(as_text=True)).group(1)
+              for c in clients]
+    barrier = threading.Barrier(len(clients))
+
+    def attempt(c, t):
+        barrier.wait()
+        c.post("/login", data={"email": "cust@example.com", "password": "Wrong9999", "csrf_token": t})
+
+    threads = [threading.Thread(target=attempt, args=pair) for pair in zip(clients, tokens)]
+    for t in threads:
+        t.start()
+    for t in threads:
+        t.join()
+    assert user_row(app, "cust@example.com")["locked_until"] is not None

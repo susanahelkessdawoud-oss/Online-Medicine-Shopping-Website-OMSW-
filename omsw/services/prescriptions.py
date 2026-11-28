@@ -3,7 +3,7 @@ from dataclasses import dataclass
 
 from flask import current_app
 
-from ..adapters.file_storage import PrescriptionStore, sniff_document
+from ..filetypes import sniff_document
 from .validation import ValidationError
 
 
@@ -14,9 +14,9 @@ class PrescriptionUpload:
     content_type: str
 
 
-def store() -> PrescriptionStore:
-    cfg = current_app.config
-    return PrescriptionStore(cfg["UPLOAD_FOLDER"], cfg.get("FILE_ENCRYPTION_KEY") or cfg["SECRET_KEY"])
+def store():
+    """The prescription store adapter configured in the app factory (encrypted at rest)."""
+    return current_app.extensions["prescription_store"]
 
 
 def read_upload(file_storage, field="prescription") -> PrescriptionUpload:

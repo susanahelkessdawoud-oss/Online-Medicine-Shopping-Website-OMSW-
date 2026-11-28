@@ -32,6 +32,14 @@ class CatalogService:
     def categories(self):
         return self.products.categories()
 
+    def delivery_terms(self):
+        """Delivery fee and free-delivery threshold for storefront copy, read from settings (FR-082)."""
+        from ..domain import money
+        from ..repositories.settings import SettingsRepository
+        settings = SettingsRepository()
+        return {"fee": money(settings.get_decimal("delivery_fee")),
+                "free_from": money(settings.get_decimal("free_delivery_threshold"))}
+
     def category(self, category_id):
         return self.products.category(category_id)
 

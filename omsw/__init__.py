@@ -20,6 +20,11 @@ def create_app(config_class=Config) -> Flask:
     from .adapters.payment_gateway import SimulatedGateway
     app.extensions["payment_gateway"] = SimulatedGateway()
 
+    from .adapters.file_storage import PrescriptionStore, ProductImageStore
+    app.extensions["prescription_store"] = PrescriptionStore(
+        app.config["UPLOAD_FOLDER"], app.config.get("FILE_ENCRYPTION_KEY") or app.config["SECRET_KEY"])
+    app.extensions["product_image_store"] = ProductImageStore(app.config["PRODUCT_IMAGE_FOLDER"])
+
     from . import security
     security.init_app(app)
 

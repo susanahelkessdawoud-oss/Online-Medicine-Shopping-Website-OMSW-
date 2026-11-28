@@ -10,36 +10,7 @@ import secrets
 
 from cryptography.fernet import Fernet, InvalidToken
 
-IMAGE_SIGNATURES = {
-    b"\xff\xd8\xff": ".jpg",
-    b"\x89PNG\r\n\x1a\n": ".png",
-}
-
-
-class StorageError(Exception):
-    pass
-
-
-def sniff_image(data: bytes):
-    for sig, ext in IMAGE_SIGNATURES.items():
-        if data.startswith(sig):
-            return ext
-    if data[:4] == b"RIFF" and data[8:12] == b"WEBP":
-        return ".webp"
-    return None
-
-
-def sniff_document(data: bytes):
-    """Prescription types (TBD-03): JPG, PNG, PDF."""
-    if data.startswith(b"%PDF-"):
-        return ".pdf", "application/pdf"
-    ext = sniff_image(data)
-    if ext == ".jpg":
-        return ext, "image/jpeg"
-    if ext == ".png":
-        return ext, "image/png"
-    return None
-
+from ..filetypes import StorageError, sniff_document, sniff_image  # noqa: F401 (re-exported)
 
 class ProductImageStore:
     MAX_BYTES = 2 * 1024 * 1024

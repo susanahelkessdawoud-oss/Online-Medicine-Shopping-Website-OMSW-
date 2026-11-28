@@ -125,16 +125,17 @@ class AccountService:
         return self.users.by_id(user["user_id"])
 
     def _record_failure(self, user, now):
-        count = user["failed_login_count"] + 1
-        if count >= self.cfg["LOCKOUT_ATTEMPTS"]:
+        """Count the failure atomically: parallel wrong guesses each add one (code review PR #1)."""
+        with transaction():
+            count = self.db.execute("UPDATE users SET failed_login_count = failed_login_count + 1 WHERE user_id = ?"
+                                    " RETURNING failed_login_count", (user["user_id"],)).fetchone()[0]
+            if count < self.cfg["LOCKOUT_ATTEMPTS"]:
+                return
             until = now + timedelta(minutes=self.cfg["LOCKOUT_MINUTES"])
-            with transaction():
-                self.users.update(user["user_id"], failed_login_count=0, locked_until=clock.iso(until))
-            notifications.send("locked", user["email"], "Your OMSW account was locked", name=user["full_name"],
-                               minutes=self.cfg["LOCKOUT_MINUTES"], attempts=self.cfg["LOCKOUT_ATTEMPTS"])
-        else:
-            with transaction():
-                self.users.update(user["user_id"], failed_login_count=count)
+            self.users.update(user["user_id"], failed_login_count=0, locked_until=clock.iso(until))
+            notifications.send_after_commit("locked", user["email"], "Your OMSW account was locked",
+                                            name=user["full_name"], minutes=self.cfg["LOCKOUT_MINUTES"],
+                                            attempts=self.cfg["LOCKOUT_ATTEMPTS"])
 
     # ---- password reset (FR-012, FR-076) -------------------------------------------------------
     def request_password_reset(self, email):

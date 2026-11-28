@@ -3,7 +3,7 @@
 {% block content %}
 <section class="hero">
   <h1>Medicines and health products, delivered.</h1>
-  <p class="lead-muted">Prescription medicines are checked by our pharmacist before dispatch. Delivery costs 30 EGP and is free from 500 EGP.</p>
+  <p class="lead-muted">Prescription medicines are checked by our pharmacist before dispatch. Delivery costs {{ delivery.fee|money }} and is free from {{ delivery.free_from|money }}.</p>
   {% include "catalog/_search_form.html" %}
 </section>
 <section aria-labelledby="cat-h">

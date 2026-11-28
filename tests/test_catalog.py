@@ -92,3 +92,14 @@ def test_search_input_is_treated_as_text(client, catalog, q):
     html = text(r)
     assert r.status_code == 200 and "No products found" in html
     assert "<script>alert(1)</script>" not in html
+
+
+def test_home_shows_delivery_terms_from_settings(app, client):
+    """Code review PR #1 (CLAUDE.md: business values come from the settings table, never code)."""
+    from omsw.db import get_db
+    with app.app_context():
+        db = get_db()
+        db.execute("UPDATE settings SET setting_value = '25' WHERE setting_key = 'delivery_fee'")
+        db.execute("UPDATE settings SET setting_value = '400' WHERE setting_key = 'free_delivery_threshold'")
+    html = client.get("/").get_data(as_text=True)
+    assert "25.00 EGP" in html and "400.00 EGP" in html and "30 EGP" not in html

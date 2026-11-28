@@ -5,8 +5,8 @@ from decimal import Decimal, InvalidOperation
 from flask import current_app
 
 from .. import clock
-from ..adapters.file_storage import ProductImageStore, StorageError
 from ..db import get_db, transaction
+from ..filetypes import StorageError
 from ..repositories.products import ProductRepository
 from ..repositories.settings import SettingsRepository
 from . import audit, validation
@@ -43,7 +43,7 @@ class ProductAdminService:
         self.db = get_db()
         self.products = ProductRepository(self.db)
         self.settings = SettingsRepository(self.db)
-        self.images = ProductImageStore(current_app.config["PRODUCT_IMAGE_FOLDER"])
+        self.images = current_app.extensions["product_image_store"]
 
     # ---- validation (FR-065) -------------------------------------------------------------------
     def validate(self, form, creating: bool):
