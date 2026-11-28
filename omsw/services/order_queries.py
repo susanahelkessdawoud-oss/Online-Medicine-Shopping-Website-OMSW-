@@ -61,6 +61,19 @@ class OrderQueries:
         return {"order": order, "items": items, "history": history, "payment": payment, "rx": rx,
                 "next_status": allowed_next(order["status"]), "can_cancel": can_cancel(order["status"])}
 
+    def dashboard(self):
+        """Admin dashboard figures (FR-009, FR-052, FR-072)."""
+        counts = {r["status"]: r["n"] for r in
+                  self.db.execute("SELECT status, COUNT(*) AS n FROM orders GROUP BY status")}
+        alerts = self.db.execute(
+            "SELECT a.*, p.name, i.quantity_in_stock, i.reorder_level FROM stock_alerts a"
+            " JOIN products p USING(product_id) JOIN inventory i USING(product_id)"
+            " WHERE a.is_resolved = 0 ORDER BY a.created_at").fetchall()
+        pending_rx = self.db.execute("SELECT COUNT(*) FROM prescriptions WHERE status = 'PENDING'").fetchone()[0]
+        recent = self.db.execute("SELECT o.*, u.full_name FROM orders o JOIN users u USING(user_id)"
+                                 " ORDER BY o.order_date DESC, o.order_id DESC LIMIT 8").fetchall()
+        return {"counts": counts, "alerts": alerts, "pending_rx": pending_rx, "recent": recent}
+
     def pending_prescriptions(self):
         return self.db.execute(
             "SELECT r.*, o.order_number, o.order_date, o.total_amount, o.payment_method, u.full_name, u.email,"

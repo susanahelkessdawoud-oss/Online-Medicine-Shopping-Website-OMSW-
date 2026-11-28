@@ -1,7 +1,7 @@
 """Adapter for INotificationService (SRS v2.0, class diagram V3).
 
-OutboxNotifier keeps sent messages in memory and writes them to the application log; it is the
-development/test transport (the verification and reset links can be read from the log).
+OutboxNotifier keeps sent messages in memory and, in development, writes them as .eml files to instance/outbox
+(open them to follow verification and reset links).
 SmtpNotifier sends real e-mail through the configured SMTP server.
 """
 import logging
@@ -22,12 +22,27 @@ class Message:
 
 
 class OutboxNotifier:
-    def __init__(self):
+    """Development/test transport. Messages stay in memory and, when a folder is configured, are written as .eml
+    files you can open (instance/outbox). The log gets recipient and subject only: bodies carry one-time links,
+    which must never reach the application log (NFR-020)."""
+
+    def __init__(self, folder=None):
         self.messages: list[Message] = []
+        self.folder = folder
 
     def send(self, to: str, subject: str, body: str) -> bool:
-        self.messages.append(Message(to, subject, body))
-        log.info("E-mail to %s | %s\n%s", to, subject, body)
+        msg = Message(to, subject, body)
+        self.messages.append(msg)
+        if self.folder:
+            import os
+            os.makedirs(self.folder, exist_ok=True)
+            eml = EmailMessage()
+            eml["To"], eml["Subject"] = to, subject
+            eml.set_content(body)
+            name = f"{msg.sent_at:%Y%m%d-%H%M%S-%f}.eml"
+            with open(os.path.join(self.folder, name), "wb") as fh:
+                fh.write(bytes(eml))
+        log.info("E-mail queued to %s: %s", to, subject)
         return True
 
 
@@ -56,4 +71,4 @@ def build_notifier(config):
     if config.get("NOTIFIER") == "smtp":
         return SmtpNotifier(config["SMTP_HOST"], config["SMTP_PORT"], config["SMTP_USER"],
                             config["SMTP_PASSWORD"], config["MAIL_FROM"])
-    return OutboxNotifier()
+    return OutboxNotifier(config.get("OUTBOX_FOLDER"))

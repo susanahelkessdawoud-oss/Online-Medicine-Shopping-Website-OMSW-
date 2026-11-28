@@ -38,6 +38,25 @@ def create_admin_command(name, email, phone, password):
     click.echo(f"Admin {email} created.")
 
 
+@click.command("backup-db")
+@click.argument("target", type=click.Path(dir_okay=False))
+@with_appcontext
+def backup_db_command(target):
+    """Copy the live database to TARGET with SQLite's online backup (safe while the site runs). NFR-025:
+    schedule it daily, e.g. cron: 0 2 * * * flask --app omsw backup-db /backups/omsw-$(date +%F).sqlite3"""
+    import os
+    import sqlite3
+    from .db import get_db
+    os.makedirs(os.path.dirname(os.path.abspath(target)), exist_ok=True)
+    dest = sqlite3.connect(target)
+    try:
+        get_db().backup(dest)
+    finally:
+        dest.close()
+    click.echo(f"Backup written to {target}.")
+
+
 def init_app(app):
+    app.cli.add_command(backup_db_command)
     app.cli.add_command(init_db_command)
     app.cli.add_command(create_admin_command)

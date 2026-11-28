@@ -23,6 +23,7 @@ class Config:
     BASE_URL = os.environ.get("OMSW_BASE_URL", "http://localhost:5000")
     # Notifications: "outbox" (development: messages kept in memory and logged) or "smtp".
     NOTIFIER = os.environ.get("OMSW_NOTIFIER", "outbox")
+    OUTBOX_FOLDER = os.environ.get("OMSW_OUTBOX", os.path.join(os.getcwd(), "instance", "outbox"))
     SMTP_HOST = os.environ.get("OMSW_SMTP_HOST", "")
     SMTP_PORT = int(os.environ.get("OMSW_SMTP_PORT", "587"))
     SMTP_USER = os.environ.get("OMSW_SMTP_USER", "")
@@ -34,5 +35,6 @@ class Config:
 
 class TestConfig(Config):
     TESTING = True
+    OUTBOX_FOLDER = None
     SECRET_KEY = "test-secret"
     NOTIFIER = "outbox"

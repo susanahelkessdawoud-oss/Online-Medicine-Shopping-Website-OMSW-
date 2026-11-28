@@ -4,11 +4,11 @@ import os
 from flask import (Blueprint, abort, current_app, flash, g, redirect, render_template, request, send_from_directory,
                    url_for)
 
-from ..db import get_db
 from ..repositories.products import ProductRepository
 from ..repositories.settings import SettingsRepository
 from ..security import role_required
 from ..services import audit
+from ..services.order_queries import OrderQueries
 from ..services.products_admin import ProductAdminService
 from ..services.validation import ValidationError
 
@@ -27,16 +27,7 @@ def product_image(name):
 @bp.route("")
 @role_required("ADMIN")
 def dashboard():
-    db = get_db()
-    counts = {r["status"]: r["n"] for r in db.execute("SELECT status, COUNT(*) AS n FROM orders GROUP BY status")}
-    alerts = db.execute(
-        "SELECT a.*, p.name, i.quantity_in_stock, i.reorder_level FROM stock_alerts a"
-        " JOIN products p USING(product_id) JOIN inventory i USING(product_id)"
-        " WHERE a.is_resolved = 0 ORDER BY a.created_at").fetchall()
-    pending_rx = db.execute("SELECT COUNT(*) FROM prescriptions WHERE status = 'PENDING'").fetchone()[0]
-    recent = db.execute("SELECT o.*, u.full_name FROM orders o JOIN users u USING(user_id)"
-                        " ORDER BY o.order_date DESC, o.order_id DESC LIMIT 8").fetchall()
-    return render_template("admin/dashboard.html", counts=counts, alerts=alerts, pending_rx=pending_rx, recent=recent)
+    return render_template("admin/dashboard.html", **OrderQueries().dashboard())
 
 
 # ---- products --------------------------------------------------------------------------------
