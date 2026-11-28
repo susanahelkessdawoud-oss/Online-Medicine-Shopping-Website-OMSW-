@@ -164,6 +164,13 @@ def git(*args):
         return ""
 
 
+def dirty(report_path: Path) -> bool:
+    """Uncommitted changes other than the report this script is about to write."""
+    report = str(report_path.resolve().relative_to(ROOT)) if report_path.resolve().is_relative_to(ROOT) else ""
+    lines = [l for l in git("status", "--porcelain").splitlines() if l[3:].strip() != report]
+    return bool(lines)
+
+
 def chrome_version():
     import shutil
     exe = os.environ.get("OMSW_CHROME") or shutil.which("google-chrome") or shutil.which("chromium")
@@ -191,7 +198,7 @@ def write_report(path: Path, reqs, rows, files, coverage_pct, exit_code, skip_e2
         "| | |", "|---|---|",
         f"| Source of requirements | {reqs['source']} |",
         f"| Commit | `{git('rev-parse', '--short', 'HEAD')}` on `{git('rev-parse', '--abbrev-ref', 'HEAD')}`"
-        f"{' (uncommitted changes)' if git('status', '--porcelain') else ''} |",
+        f"{' (uncommitted changes)' if dirty(path) else ''} |",
         f"| Python | {platform.python_version()} |",
         f"| Browser | {'skipped (--skip-e2e)' if skip_e2e else chrome_version()} |",
         f"| Test functions | {passed} passed, {failed} failed, {skipped} skipped — parameterised cases merged "
