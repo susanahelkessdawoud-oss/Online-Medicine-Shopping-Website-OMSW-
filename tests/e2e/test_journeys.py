@@ -137,6 +137,25 @@ def test_cart_and_checkout_fit_360px(browser, live):
     ctx.close()
 
 
+def test_post_forms_show_a_busy_state_while_the_request_runs(browser, live):
+    """Loading state: while a POST is in flight the submit button is disabled and the form is aria-busy, so a
+    double click sends one request. The state is recorded at pagehide, i.e. after the submit and just before the
+    response replaces the page (a held navigation cannot be inspected: the page no longer runs scripts for the test)."""
+    ctx = browser.new_context(base_url=live["url"])
+    pg = ctx.new_page()
+    pg.goto("/login")
+    pg.evaluate("""window.addEventListener('pagehide', () => {
+        const f = document.querySelector('main form[method=post]');
+        sessionStorage.setItem('busy', f.getAttribute('aria-busy') + ',' + f.querySelector('[type=submit]').disabled);
+    })""")
+    pg.get_by_label("E-mail").fill("mona@example.com")
+    pg.get_by_label("Password").fill("wrong-password-1")
+    pg.get_by_role("button", name="Log in").click()
+    pg.wait_for_load_state()
+    assert pg.evaluate("sessionStorage.getItem('busy')") == "true,true"
+    ctx.close()
+
+
 def _overflow(pg):
     return pg.evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth")
 

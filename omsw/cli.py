@@ -1,4 +1,4 @@
-"""Command-line tasks: flask --app omsw init-db | create-admin."""
+"""Command-line tasks: flask --app omsw init-db | create-admin | seed-demo | backup-db."""
 import click
 from flask.cli import with_appcontext
 
@@ -56,7 +56,20 @@ def backup_db_command(target):
     click.echo(f"Backup written to {target}.")
 
 
+@click.command("seed-demo")
+@with_appcontext
+def seed_demo_command():
+    """Fill an EMPTY catalogue with fictional demo categories and products (no accounts are created)."""
+    from .seed import CatalogueNotEmpty, seed_demo
+    try:
+        cats, products = seed_demo()
+    except CatalogueNotEmpty as exc:
+        raise click.ClickException(str(exc))
+    click.echo(f"Demo catalogue added: {cats} categories, {products} products (fictional data).")
+
+
 def init_app(app):
+    app.cli.add_command(seed_demo_command)
     app.cli.add_command(backup_db_command)
     app.cli.add_command(init_db_command)
     app.cli.add_command(create_admin_command)

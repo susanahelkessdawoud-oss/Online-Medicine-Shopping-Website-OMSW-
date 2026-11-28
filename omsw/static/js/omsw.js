@@ -15,14 +15,28 @@ document.addEventListener("click", function (event) {
   }
 });
 
-// In-flight guard: forms marked data-busy="Label…" disable their submit button after a confirmed submit,
-// so a double click sends one request. The server is safe either way (the second checkout finds an empty cart).
+// Loading state for every POST form: after a submit that was not cancelled, the form is marked aria-busy and its
+// submit buttons are disabled, so a double click sends one request. data-busy="Label…" also replaces the button text.
+// The buttons are disabled in a timeout so the clicked button's name/value is still sent. The server is safe either
+// way (for example a second checkout finds an empty cart).
 document.addEventListener("submit", function (event) {
   var form = event.target;
+  if (event.defaultPrevented || (form.getAttribute("method") || "").toLowerCase() !== "post") { return; }
   var busy = form.getAttribute("data-busy");
-  if (!busy || event.defaultPrevented) { return; }
-  var button = form.querySelector('[type="submit"]');
-  if (button) {
-    setTimeout(function () { button.disabled = true; button.textContent = busy; }, 0);
-  }
+  setTimeout(function () {
+    form.setAttribute("aria-busy", "true");
+    form.querySelectorAll('[type="submit"]').forEach(function (button) {
+      button.disabled = true;
+      if (busy && button === (event.submitter || button)) { button.textContent = busy; }
+    });
+  }, 0);
+});
+
+// A page restored from the back/forward cache must not keep its buttons disabled.
+window.addEventListener("pageshow", function (event) {
+  if (!event.persisted) { return; }
+  document.querySelectorAll('form[aria-busy="true"]').forEach(function (form) {
+    form.removeAttribute("aria-busy");
+    form.querySelectorAll('[type="submit"]').forEach(function (button) { button.disabled = false; });
+  });
 });
