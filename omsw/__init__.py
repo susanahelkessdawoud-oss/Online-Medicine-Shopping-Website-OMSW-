@@ -7,6 +7,9 @@ from .config import Config
 def create_app(config_class=Config) -> Flask:
     app = Flask(__name__, instance_relative_config=False)
     app.config.from_object(config_class)
+    if not app.config["TESTING"] and app.config["SECRET_KEY"] == "dev-only-change-me":
+        app.logger.warning("OMSW_SECRET_KEY is not set: using the development key. Sessions and (without "
+                           "OMSW_FILE_KEY) prescription encryption are NOT secure. Set both before going live.")
 
     from . import db
     db.init_app(app)
