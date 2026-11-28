@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-28T11:57:19+00:00",
+ "generated_at": "2026-11-28T22:42:44+00:00",
  "chrome": "/usr/bin/google-chrome",
  "python": "3.13.18",
  "widths": {
@@ -224,7 +224,7 @@
    "viewport": "tablet-768",
    "status": 200,
    "overflow_px": 0,
-   "menu_collapsed": false,
+   "menu_collapsed": true,
    "screenshot": "home__tablet-768.png"
   },
   {
@@ -234,7 +234,7 @@
    "viewport": "tablet-768",
    "status": 200,
    "overflow_px": 0,
-   "menu_collapsed": false,
+   "menu_collapsed": true,
    "screenshot": "category__tablet-768.png"
   },
   {
@@ -244,7 +244,7 @@
    "viewport": "tablet-768",
    "status": 200,
    "overflow_px": 0,
-   "menu_collapsed": false,
+   "menu_collapsed": true,
    "screenshot": "product__tablet-768.png"
   },
   {
@@ -254,7 +254,7 @@
    "viewport": "tablet-768",
    "status": 200,
    "overflow_px": 0,
-   "menu_collapsed": false,
+   "menu_collapsed": true,
    "screenshot": "search__tablet-768.png"
   },
   {
@@ -264,7 +264,7 @@
    "viewport": "tablet-768",
    "status": 200,
    "overflow_px": 0,
-   "menu_collapsed": false,
+   "menu_collapsed": true,
    "screenshot": "login__tablet-768.png"
   },
   {
@@ -274,7 +274,7 @@
    "viewport": "tablet-768",
    "status": 200,
    "overflow_px": 0,
-   "menu_collapsed": false,
+   "menu_collapsed": true,
    "screenshot": "register__tablet-768.png"
   },
   {
@@ -284,7 +284,7 @@
    "viewport": "tablet-768",
    "status": 200,
    "overflow_px": 0,
-   "menu_collapsed": false,
+   "menu_collapsed": true,
    "screenshot": "cart__tablet-768.png"
   },
   {
@@ -294,7 +294,7 @@
    "viewport": "tablet-768",
    "status": 200,
    "overflow_px": 0,
-   "menu_collapsed": false,
+   "menu_collapsed": true,
    "screenshot": "checkout__tablet-768.png"
   },
   {
@@ -304,7 +304,7 @@
    "viewport": "tablet-768",
    "status": 200,
    "overflow_px": 0,
-   "menu_collapsed": false,
+   "menu_collapsed": true,
    "screenshot": "orders__tablet-768.png"
   },
   {
@@ -314,7 +314,7 @@
    "viewport": "tablet-768",
    "status": 200,
    "overflow_px": 0,
-   "menu_collapsed": false,
+   "menu_collapsed": true,
    "screenshot": "order-detail__tablet-768.png"
   },
   {
@@ -334,7 +334,7 @@
    "viewport": "tablet-768",
    "status": 200,
    "overflow_px": 0,
-   "menu_collapsed": false,
+   "menu_collapsed": true,
    "screenshot": "account__tablet-768.png"
   },
   {
@@ -344,7 +344,7 @@
    "viewport": "tablet-768",
    "status": 200,
    "overflow_px": 0,
-   "menu_collapsed": false,
+   "menu_collapsed": true,
    "screenshot": "admin-dashboard__tablet-768.png"
   },
   {
@@ -354,7 +354,7 @@
    "viewport": "tablet-768",
    "status": 200,
    "overflow_px": 0,
-   "menu_collapsed": false,
+   "menu_collapsed": true,
    "screenshot": "admin-products__tablet-768.png"
   },
   {
@@ -364,7 +364,7 @@
    "viewport": "tablet-768",
    "status": 200,
    "overflow_px": 0,
-   "menu_collapsed": false,
+   "menu_collapsed": true,
    "screenshot": "admin-orders__tablet-768.png"
   },
   {
@@ -374,7 +374,7 @@
    "viewport": "tablet-768",
    "status": 200,
    "overflow_px": 0,
-   "menu_collapsed": false,
+   "menu_collapsed": true,
    "screenshot": "admin-order-detail__tablet-768.png"
   },
   {
@@ -384,7 +384,7 @@
    "viewport": "tablet-768",
    "status": 200,
    "overflow_px": 0,
-   "menu_collapsed": false,
+   "menu_collapsed": true,
    "screenshot": "admin-prescriptions__tablet-768.png"
   },
   {
@@ -394,7 +394,7 @@
    "viewport": "tablet-768",
    "status": 200,
    "overflow_px": 0,
-   "menu_collapsed": false,
+   "menu_collapsed": true,
    "screenshot": "admin-inventory__tablet-768.png"
   },
   {
@@ -404,7 +404,7 @@
    "viewport": "tablet-768",
    "status": 200,
    "overflow_px": 0,
-   "menu_collapsed": false,
+   "menu_collapsed": true,
    "screenshot": "admin-users__tablet-768.png"
   },
   {
@@ -414,7 +414,7 @@
    "viewport": "tablet-768",
    "status": 200,
    "overflow_px": 0,
-   "menu_collapsed": false,
+   "menu_collapsed": true,
    "screenshot": "admin-settings__tablet-768.png"
   },
   {

@@ -185,6 +185,7 @@ def explain(p):
     if p == 'requirements-dev.txt': return ('Test dependencies (pytest, Playwright)', 'Testing', 'pip install -r requirements-dev.txt')
     if p.startswith('assets/'):
         if 'banner' in p: return ('Decorative cover image for the README (not a screenshot)', 'GitHub usage (bonus)', 'Edit banner-source.html, re-render')
+        if p.startswith('assets/diagrams/'): return ('PNG preview of an editable diagram, shown in the README (source: the .drawio file)', 'Documentation', 'Edit the .drawio file, re-export')
     if p.startswith('scripts/'):
         if 'setup-claude-plugins' in p: return ('Installs the Claude Code plugins listed in .claude/settings.json on a team machine', 'Process', 'bash scripts/setup-claude-plugins.sh')
         if 'make_docs' in p: return ('Regenerates docs/API.md and docs/FILE_INVENTORY.md from the code and git', 'Documentation', 'python3 scripts/make_docs.py')
@@ -194,10 +195,11 @@ def explain(p):
         if p.endswith('verify.py'): return ('Runs all tests, measures coverage, maps results to requirements, writes the checklist', 'Testing / traceability', 'python3 .claude/skills/omsw-verify/scripts/verify.py')
         if p.endswith('requirements.json'): return ('All 115 requirements with the tests that verify them', 'Traceability (RTM)', 'Edit when a requirement or test changes')
     if p.startswith('omsw/static/vendor/'): return ('Bootstrap 5.3.9, vendored (no CDN dependency)', 'Front end (rubric)', '—')
-    if p == 'omsw/static/css/omsw.css': return ('Project stylesheet: Swiss design tokens, components, responsive rules', 'Front end, NFR-032', 'Edit')
+    if p == 'omsw/static/css/omsw.css': return ('Project stylesheet: design tokens (purple/indigo, rounded cards), components, responsive rules', 'Front end, NFR-032', 'Edit')
     if p == 'omsw/static/js/omsw.js': return ('Progressive enhancements: confirmation dialogs for destructive actions, print button, loading state on POST forms', 'Front end', 'Edit')
     if p == 'omsw/static/favicon.svg': return ('Site icon', 'Front end', '—')
     if p == 'omsw/schema.sql': return ('Executable SQL: 16 tables, keys, foreign keys, CHECK constraints, indexes, default settings', 'Database specification (rubric)', 'Run by flask init-db')
+    if p == 'omsw/templates/_icons.html': return ('Line-icon macro icon(name) used across all pages (inline SVG, decorative)', 'Front end', '{% from "_icons.html" import icon %}')
     if p.startswith('omsw/templates/'):
         rel = p[len('omsw/templates/'):]
         area = rel.split('/')[0] if '/' in rel else ''

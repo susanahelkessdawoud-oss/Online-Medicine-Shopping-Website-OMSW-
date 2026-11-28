@@ -15,7 +15,7 @@ can leave "Awaiting prescription" only through the pharmacist's approval.**
 | | |
 |---|---|
 | Stack | Python 3.12+ · Flask 3.1 · Jinja2 · SQLite 3 · Bootstrap 5.3 (vendored) |
-| Tests | 194 test cases (pytest; 15 run in headless Chrome with Playwright) — all passing on the last run |
+| Tests | 201 test cases (pytest; 16 run in headless Chrome with Playwright) — all passing on the last run |
 | Requirements | 115 (FR-001 … FR-082, NFR-001 … NFR-033): 102 verified by tests, 9 partly, 0 failed — [checklist](docs/verification/REQUIREMENTS_CHECKLIST.md) |
 | Coverage | 93.0 % of business-logic lines |
 
@@ -27,17 +27,19 @@ can leave "Awaiting prescription" only through the pharmacist's approval.**
 
 ## Features
 
-**Customer** — register with e-mail verification · log in (lock-out after 5 failures, 30-minute idle timeout,
+**Customer** — home page with search, delivery terms, categories and featured in-stock medicines · register with e-mail verification · log in (lock-out after 5 failures, 30-minute idle timeout,
 password reset by e-mail) · browse categories, search and filter · product pages with availability and the Rx badge ·
 cart kept between visits with line subtotals, delivery fee (free above a threshold) and total · checkout with saved
 addresses, card or cash on delivery · prescription upload (JPG/PNG/PDF ≤ 5 MB, encrypted at rest) · order list,
-status timeline, cancellation with refund, printable invoice · profile, addresses, password, data removal.
+status timeline, cancellation with refund, printable invoice · My account dashboard (orders, open orders, recent orders), profile, addresses, password, data removal.
 
 **Pharmacist / admin** — dashboard (prescriptions to review, orders to confirm and ship, low-stock alerts) ·
 approve or reject prescriptions with a reason · move orders Pending → Confirmed → Shipped → Delivered or cancel with
 refund · products with pictures, Rx flag, stock, reorder level and expiry (expired products hidden automatically) ·
 categories · restocking and low-stock alerts (e-mailed) · customers (activate/deactivate) · settings (delivery fee,
 threshold, reorder level, max quantity) · audit log.
+
+**Design** — white and lavender surfaces, purple/indigo accent, rounded cards with soft shadows and line icons; the same look on mobile and desktop.
 
 **Everywhere** — role-based access (other customers' records return 404), CSRF protection on every form, scrypt
 password hashes, card numbers never stored, every e-mail sent only after the database change commits, responsive

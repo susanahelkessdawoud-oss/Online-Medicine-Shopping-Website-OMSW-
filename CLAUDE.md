@@ -58,7 +58,7 @@ automatically — do not install second copies.
 | Library API question (Flask, Werkzeug, Jinja2, pytest, Playwright, cryptography, Bootstrap 5.3) | `context7` | Ask for the version pinned in `requirements*.txt` / `omsw/static/vendor`, not the latest. |
 | Exploring the running site, reproducing a UI bug | `playwright` MCP | Regression tests themselves stay in `tests/e2e` (Python Playwright), so CI does not need the MCP. |
 | Issues, PRs, CI status | `github` MCP | Needs `GITHUB_PERSONAL_ACCESS_TOKEN`. Never force-push or delete branches without the owner's approval. |
-| UI work | `frontend-design-anchors` (Swiss anchor, tokens in `omsw/static/css/omsw.css`) | Keep the anchor: white, Helvetica stack, hairlines, accent `#002FA7`, no shadows/serifs/rounded cards. |
+| UI work | `frontend-design-anchors` for discipline; tokens in `omsw/static/css/omsw.css` | Keep the pharmacy style chosen by the team (2026-11-29): white/lavender surfaces, purple `#5B3FD6` / indigo `#4528B5` accent, rounded cards with soft shadows, system sans, line icons from `templates/_icons.html` (no inline styles: CSP). Real content only, no invented features. |
 | A repeated procedure worth reusing | `skill-creator` | Project skills go in `.claude/skills/`. |
 
 ## Git
