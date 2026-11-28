@@ -9,7 +9,7 @@ OMSW is a web platform for a pharmacy: customers browse and search medicines, ma
 | Path | Content |
 |---|---|
 | `docs/phase1/` | Phase I SRS (v1.0) |
-| `docs/phase2/stage1-srs/` | SRS v2.0 (`OMSW_SRS_v2.0_Phase2.docx`), use case, activity, state-machine, ER and initial class diagrams (`.drawio`) |
+| `docs/phase2/stage1-srs/` | SRS v2.1 (`OMSW_SRS_v2.1_Phase2.docx`), use case, activity, state-machine, ER and initial class diagrams (`.drawio`) |
 | `docs/phase2/stage2-sequence/` | Sequence diagrams SD-01 … SD-12 and system sequence diagrams SSD-01 … SSD-12 |
 | `docs/phase2/stage3-communication/` | Communication diagrams COM-01 … COM-05 |
 | `docs/phase2/stage4-class-diagrams/` | Class diagrams V2 and V3 and the final quality check |

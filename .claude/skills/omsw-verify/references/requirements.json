@@ -1,5 +1,5 @@
 {
- "source": "OMSW SRS v2.0 (docs/phase2/stage1-srs), Group F1",
+ "source": "OMSW SRS v2.1 (docs/phase2/stage1-srs), Group F1",
  "requirements": [
   {
    "id": "FR-001",
@@ -14,7 +14,7 @@
   {
    "id": "FR-002",
    "title": "",
-   "text": "The system shall validate registration data (required fields, e-mail format, unique e-mail, password policy TBD-01) and show each error next to the field concerned.",
+   "text": "The system shall validate registration data (required fields, e-mail format, unique e-mail, password policy: at least 8 characters with at least one letter and one digit) and show each error next to the field concerned.",
    "kind": "automated",
    "tests": [
     "test_accounts::test_invalid_registration_shows_field_error",
@@ -34,7 +34,7 @@
   {
    "id": "FR-004",
    "title": "",
-   "text": "The system shall activate an account only when its verification link is used before the link expires (TBD-02), and shall offer to resend an expired link.",
+   "text": "The system shall activate an account only when its verification link is used before the link expires (24 hours), and shall offer to resend an expired link.",
    "kind": "automated",
    "tests": [
     "test_accounts::test_verification_link_activates_once",
@@ -474,7 +474,7 @@
   {
    "id": "FR-048",
    "title": "",
-   "text": "The system shall let the customer upload one prescription file (image or PDF) for an order that contains prescription-only medicines; allowed types and maximum size are TBD-03.",
+   "text": "The system shall let the customer upload one prescription file (image or PDF) for an order that contains prescription-only medicines; allowed types are JPG, PNG and PDF, at most 5 MB, decided from the file content.",
    "kind": "automated",
    "tests": [
     "test_checkout::test_rx_order_awaits_prescription",
@@ -908,7 +908,7 @@
   {
    "id": "NFR-010",
    "title": "Password policy",
-   "text": "Passwords shall meet the password policy defined in TBD-01, checked at registration, password change and reset.",
+   "text": "Passwords shall meet the password policy of FR-002 (at least 8 characters with at least one letter and one digit), checked at registration, password change and reset.",
    "kind": "automated",
    "tests": [
     "test_security::test_password_policy",

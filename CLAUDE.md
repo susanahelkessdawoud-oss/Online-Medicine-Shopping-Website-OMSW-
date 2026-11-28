@@ -1,6 +1,6 @@
 # OMSW — Online Medicine Shopping Website (Group F1)
 
-Flask 3.1 + SQLite web shop for medicines, built from `docs/phase2/stage1-srs` (SRS v2.0: FR-001..FR-082,
+Flask 3.1 + SQLite web shop for medicines, built from `docs/phase2/stage1-srs` (SRS v2.1: FR-001..FR-082,
 NFR-001..NFR-033) and the class diagrams in `docs/phase2/stage4-class-diagrams`. The implementation plan is
 `docs/superpowers/plans/2026-11-28-omsw-phase2-implementation.md`.
 
