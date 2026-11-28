@@ -13,6 +13,12 @@ OMSW is a web platform for a pharmacy: customers browse and search medicines, ma
 | `docs/phase2/stage2-sequence/` | Sequence diagrams SD-01 … SD-12 and system sequence diagrams SSD-01 … SSD-12 |
 | `docs/phase2/stage3-communication/` | Communication diagrams COM-01 … COM-05 |
 | `docs/phase2/stage4-class-diagrams/` | Class diagrams V2 and V3 and the final quality check |
+| `docs/phase2/stage5-architecture/` | ARCH-01 system architecture (layers + deployment), PKG-01 package diagram, IMPL-01 implementation class diagram (MVC), OBJ-01 object diagram; `scripts/` regenerate their data from the code |
+| `docs/phase2/stage6-design-patterns/` | PAT-01 Observer, PAT-02 Adapter, PAT-03 Repository — as implemented |
+| `docs/phase2/stage7-testing/` | Responsive-design measurements and 60 screenshots (`scripts/capture_screens.py`) |
+| `docs/phase2/OMSW_Phase2_Architecture_Implementation_Testing.docx` | Architecture, implementation modules, MVC, object diagram, design patterns, front end, test cases with actual results, traceability, project management, setup, rubric matrix |
+| `docs/phase2/DIAGRAM_INVENTORY.md`, `RUBRIC_COMPLETION.md` | Every diagram with its review status; every rubric item with deliverable, path, status and evidence |
+| `docs/phase2/poster/` | A2 poster (PDF) and preview |
 | `docs/superpowers/plans/` | Phase 2 implementation plan |
 | `docs/verification/REQUIREMENTS_CHECKLIST.md` | Evidence for every requirement (generated) |
 | `omsw/` | Flask application: controllers, services, repositories, adapters, templates, static |

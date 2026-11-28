@@ -1,0 +1,622 @@
+{
+ "generated_at": "2026-11-28T11:57:19+00:00",
+ "chrome": "/usr/bin/google-chrome",
+ "python": "3.13.18",
+ "widths": {
+  "mobile-360": [
+   360,
+   740
+  ],
+  "tablet-768": [
+   768,
+   1024
+  ],
+  "desktop-1280": [
+   1280,
+   900
+  ]
+ },
+ "pages": [
+  {
+   "page": "home",
+   "path": "/",
+   "role": "guest",
+   "viewport": "mobile-360",
+   "status": 200,
+   "overflow_px": 0,
+   "menu_collapsed": true,
+   "screenshot": "home__mobile-360.png"
+  },
+  {
+   "page": "category",
+   "path": "/category/1",
+   "role": "guest",
+   "viewport": "mobile-360",
+   "status": 200,
+   "overflow_px": 0,
+   "menu_collapsed": true,
+   "screenshot": "category__mobile-360.png"
+  },
+  {
+   "page": "product",
+   "path": "/product/3",
+   "role": "guest",
+   "viewport": "mobile-360",
+   "status": 200,
+   "overflow_px": 0,
+   "menu_collapsed": true,
+   "screenshot": "product__mobile-360.png"
+  },
+  {
+   "page": "search",
+   "path": "/search?q=500",
+   "role": "guest",
+   "viewport": "mobile-360",
+   "status": 200,
+   "overflow_px": 0,
+   "menu_collapsed": true,
+   "screenshot": "search__mobile-360.png"
+  },
+  {
+   "page": "login",
+   "path": "/login",
+   "role": "guest",
+   "viewport": "mobile-360",
+   "status": 200,
+   "overflow_px": 0,
+   "menu_collapsed": true,
+   "screenshot": "login__mobile-360.png"
+  },
+  {
+   "page": "register",
+   "path": "/register",
+   "role": "guest",
+   "viewport": "mobile-360",
+   "status": 200,
+   "overflow_px": 0,
+   "menu_collapsed": true,
+   "screenshot": "register__mobile-360.png"
+  },
+  {
+   "page": "cart",
+   "path": "/cart",
+   "role": "customer",
+   "viewport": "mobile-360",
+   "status": 200,
+   "overflow_px": 0,
+   "menu_collapsed": true,
+   "screenshot": "cart__mobile-360.png"
+  },
+  {
+   "page": "checkout",
+   "path": "/checkout",
+   "role": "customer",
+   "viewport": "mobile-360",
+   "status": 200,
+   "overflow_px": 0,
+   "menu_collapsed": true,
+   "screenshot": "checkout__mobile-360.png"
+  },
+  {
+   "page": "orders",
+   "path": "/orders",
+   "role": "customer",
+   "viewport": "mobile-360",
+   "status": 200,
+   "overflow_px": 0,
+   "menu_collapsed": true,
+   "screenshot": "orders__mobile-360.png"
+  },
+  {
+   "page": "order-detail",
+   "path": "/orders/1",
+   "role": "customer",
+   "viewport": "mobile-360",
+   "status": 200,
+   "overflow_px": 0,
+   "menu_collapsed": true,
+   "screenshot": "order-detail__mobile-360.png"
+  },
+  {
+   "page": "invoice",
+   "path": "/orders/1/invoice",
+   "role": "customer",
+   "viewport": "mobile-360",
+   "status": 200,
+   "overflow_px": 0,
+   "menu_collapsed": null,
+   "screenshot": "invoice__mobile-360.png"
+  },
+  {
+   "page": "account",
+   "path": "/account",
+   "role": "customer",
+   "viewport": "mobile-360",
+   "status": 200,
+   "overflow_px": 0,
+   "menu_collapsed": true,
+   "screenshot": "account__mobile-360.png"
+  },
+  {
+   "page": "admin-dashboard",
+   "path": "/admin",
+   "role": "admin",
+   "viewport": "mobile-360",
+   "status": 200,
+   "overflow_px": 0,
+   "menu_collapsed": true,
+   "screenshot": "admin-dashboard__mobile-360.png"
+  },
+  {
+   "page": "admin-products",
+   "path": "/admin/products",
+   "role": "admin",
+   "viewport": "mobile-360",
+   "status": 200,
+   "overflow_px": 0,
+   "menu_collapsed": true,
+   "screenshot": "admin-products__mobile-360.png"
+  },
+  {
+   "page": "admin-orders",
+   "path": "/admin/orders",
+   "role": "admin",
+   "viewport": "mobile-360",
+   "status": 200,
+   "overflow_px": 0,
+   "menu_collapsed": true,
+   "screenshot": "admin-orders__mobile-360.png"
+  },
+  {
+   "page": "admin-order-detail",
+   "path": "/admin/orders/1",
+   "role": "admin",
+   "viewport": "mobile-360",
+   "status": 200,
+   "overflow_px": 0,
+   "menu_collapsed": true,
+   "screenshot": "admin-order-detail__mobile-360.png"
+  },
+  {
+   "page": "admin-prescriptions",
+   "path": "/admin/prescriptions",
+   "role": "admin",
+   "viewport": "mobile-360",
+   "status": 200,
+   "overflow_px": 0,
+   "menu_collapsed": true,
+   "screenshot": "admin-prescriptions__mobile-360.png"
+  },
+  {
+   "page": "admin-inventory",
+   "path": "/admin/inventory",
+   "role": "admin",
+   "viewport": "mobile-360",
+   "status": 200,
+   "overflow_px": 0,
+   "menu_collapsed": true,
+   "screenshot": "admin-inventory__mobile-360.png"
+  },
+  {
+   "page": "admin-users",
+   "path": "/admin/users",
+   "role": "admin",
+   "viewport": "mobile-360",
+   "status": 200,
+   "overflow_px": 0,
+   "menu_collapsed": true,
+   "screenshot": "admin-users__mobile-360.png"
+  },
+  {
+   "page": "admin-settings",
+   "path": "/admin/settings",
+   "role": "admin",
+   "viewport": "mobile-360",
+   "status": 200,
+   "overflow_px": 0,
+   "menu_collapsed": true,
+   "screenshot": "admin-settings__mobile-360.png"
+  },
+  {
+   "page": "home",
+   "path": "/",
+   "role": "guest",
+   "viewport": "tablet-768",
+   "status": 200,
+   "overflow_px": 0,
+   "menu_collapsed": false,
+   "screenshot": "home__tablet-768.png"
+  },
+  {
+   "page": "category",
+   "path": "/category/1",
+   "role": "guest",
+   "viewport": "tablet-768",
+   "status": 200,
+   "overflow_px": 0,
+   "menu_collapsed": false,
+   "screenshot": "category__tablet-768.png"
+  },
+  {
+   "page": "product",
+   "path": "/product/3",
+   "role": "guest",
+   "viewport": "tablet-768",
+   "status": 200,
+   "overflow_px": 0,
+   "menu_collapsed": false,
+   "screenshot": "product__tablet-768.png"
+  },
+  {
+   "page": "search",
+   "path": "/search?q=500",
+   "role": "guest",
+   "viewport": "tablet-768",
+   "status": 200,
+   "overflow_px": 0,
+   "menu_collapsed": false,
+   "screenshot": "search__tablet-768.png"
+  },
+  {
+   "page": "login",
+   "path": "/login",
+   "role": "guest",
+   "viewport": "tablet-768",
+   "status": 200,
+   "overflow_px": 0,
+   "menu_collapsed": false,
+   "screenshot": "login__tablet-768.png"
+  },
+  {
+   "page": "register",
+   "path": "/register",
+   "role": "guest",
+   "viewport": "tablet-768",
+   "status": 200,
+   "overflow_px": 0,
+   "menu_collapsed": false,
+   "screenshot": "register__tablet-768.png"
+  },
+  {
+   "page": "cart",
+   "path": "/cart",
+   "role": "customer",
+   "viewport": "tablet-768",
+   "status": 200,
+   "overflow_px": 0,
+   "menu_collapsed": false,
+   "screenshot": "cart__tablet-768.png"
+  },
+  {
+   "page": "checkout",
+   "path": "/checkout",
+   "role": "customer",
+   "viewport": "tablet-768",
+   "status": 200,
+   "overflow_px": 0,
+   "menu_collapsed": false,
+   "screenshot": "checkout__tablet-768.png"
+  },
+  {
+   "page": "orders",
+   "path": "/orders",
+   "role": "customer",
+   "viewport": "tablet-768",
+   "status": 200,
+   "overflow_px": 0,
+   "menu_collapsed": false,
+   "screenshot": "orders__tablet-768.png"
+  },
+  {
+   "page": "order-detail",
+   "path": "/orders/1",
+   "role": "customer",
+   "viewport": "tablet-768",
+   "status": 200,
+   "overflow_px": 0,
+   "menu_collapsed": false,
+   "screenshot": "order-detail__tablet-768.png"
+  },
+  {
+   "page": "invoice",
+   "path": "/orders/1/invoice",
+   "role": "customer",
+   "viewport": "tablet-768",
+   "status": 200,
+   "overflow_px": 0,
+   "menu_collapsed": null,
+   "screenshot": "invoice__tablet-768.png"
+  },
+  {
+   "page": "account",
+   "path": "/account",
+   "role": "customer",
+   "viewport": "tablet-768",
+   "status": 200,
+   "overflow_px": 0,
+   "menu_collapsed": false,
+   "screenshot": "account__tablet-768.png"
+  },
+  {
+   "page": "admin-dashboard",
+   "path": "/admin",
+   "role": "admin",
+   "viewport": "tablet-768",
+   "status": 200,
+   "overflow_px": 0,
+   "menu_collapsed": false,
+   "screenshot": "admin-dashboard__tablet-768.png"
+  },
+  {
+   "page": "admin-products",
+   "path": "/admin/products",
+   "role": "admin",
+   "viewport": "tablet-768",
+   "status": 200,
+   "overflow_px": 0,
+   "menu_collapsed": false,
+   "screenshot": "admin-products__tablet-768.png"
+  },
+  {
+   "page": "admin-orders",
+   "path": "/admin/orders",
+   "role": "admin",
+   "viewport": "tablet-768",
+   "status": 200,
+   "overflow_px": 0,
+   "menu_collapsed": false,
+   "screenshot": "admin-orders__tablet-768.png"
+  },
+  {
+   "page": "admin-order-detail",
+   "path": "/admin/orders/1",
+   "role": "admin",
+   "viewport": "tablet-768",
+   "status": 200,
+   "overflow_px": 0,
+   "menu_collapsed": false,
+   "screenshot": "admin-order-detail__tablet-768.png"
+  },
+  {
+   "page": "admin-prescriptions",
+   "path": "/admin/prescriptions",
+   "role": "admin",
+   "viewport": "tablet-768",
+   "status": 200,
+   "overflow_px": 0,
+   "menu_collapsed": false,
+   "screenshot": "admin-prescriptions__tablet-768.png"
+  },
+  {
+   "page": "admin-inventory",
+   "path": "/admin/inventory",
+   "role": "admin",
+   "viewport": "tablet-768",
+   "status": 200,
+   "overflow_px": 0,
+   "menu_collapsed": false,
+   "screenshot": "admin-inventory__tablet-768.png"
+  },
+  {
+   "page": "admin-users",
+   "path": "/admin/users",
+   "role": "admin",
+   "viewport": "tablet-768",
+   "status": 200,
+   "overflow_px": 0,
+   "menu_collapsed": false,
+   "screenshot": "admin-users__tablet-768.png"
+  },
+  {
+   "page": "admin-settings",
+   "path": "/admin/settings",
+   "role": "admin",
+   "viewport": "tablet-768",
+   "status": 200,
+   "overflow_px": 0,
+   "menu_collapsed": false,
+   "screenshot": "admin-settings__tablet-768.png"
+  },
+  {
+   "page": "home",
+   "path": "/",
+   "role": "guest",
+   "viewport": "desktop-1280",
+   "status": 200,
+   "overflow_px": 0,
+   "menu_collapsed": false,
+   "screenshot": "home__desktop-1280.png"
+  },
+  {
+   "page": "category",
+   "path": "/category/1",
+   "role": "guest",
+   "viewport": "desktop-1280",
+   "status": 200,
+   "overflow_px": 0,
+   "menu_collapsed": false,
+   "screenshot": "category__desktop-1280.png"
+  },
+  {
+   "page": "product",
+   "path": "/product/3",
+   "role": "guest",
+   "viewport": "desktop-1280",
+   "status": 200,
+   "overflow_px": 0,
+   "menu_collapsed": false,
+   "screenshot": "product__desktop-1280.png"
+  },
+  {
+   "page": "search",
+   "path": "/search?q=500",
+   "role": "guest",
+   "viewport": "desktop-1280",
+   "status": 200,
+   "overflow_px": 0,
+   "menu_collapsed": false,
+   "screenshot": "search__desktop-1280.png"
+  },
+  {
+   "page": "login",
+   "path": "/login",
+   "role": "guest",
+   "viewport": "desktop-1280",
+   "status": 200,
+   "overflow_px": 0,
+   "menu_collapsed": false,
+   "screenshot": "login__desktop-1280.png"
+  },
+  {
+   "page": "register",
+   "path": "/register",
+   "role": "guest",
+   "viewport": "desktop-1280",
+   "status": 200,
+   "overflow_px": 0,
+   "menu_collapsed": false,
+   "screenshot": "register__desktop-1280.png"
+  },
+  {
+   "page": "cart",
+   "path": "/cart",
+   "role": "customer",
+   "viewport": "desktop-1280",
+   "status": 200,
+   "overflow_px": 0,
+   "menu_collapsed": false,
+   "screenshot": "cart__desktop-1280.png"
+  },
+  {
+   "page": "checkout",
+   "path": "/checkout",
+   "role": "customer",
+   "viewport": "desktop-1280",
+   "status": 200,
+   "overflow_px": 0,
+   "menu_collapsed": false,
+   "screenshot": "checkout__desktop-1280.png"
+  },
+  {
+   "page": "orders",
+   "path": "/orders",
+   "role": "customer",
+   "viewport": "desktop-1280",
+   "status": 200,
+   "overflow_px": 0,
+   "menu_collapsed": false,
+   "screenshot": "orders__desktop-1280.png"
+  },
+  {
+   "page": "order-detail",
+   "path": "/orders/1",
+   "role": "customer",
+   "viewport": "desktop-1280",
+   "status": 200,
+   "overflow_px": 0,
+   "menu_collapsed": false,
+   "screenshot": "order-detail__desktop-1280.png"
+  },
+  {
+   "page": "invoice",
+   "path": "/orders/1/invoice",
+   "role": "customer",
+   "viewport": "desktop-1280",
+   "status": 200,
+   "overflow_px": 0,
+   "menu_collapsed": null,
+   "screenshot": "invoice__desktop-1280.png"
+  },
+  {
+   "page": "account",
+   "path": "/account",
+   "role": "customer",
+   "viewport": "desktop-1280",
+   "status": 200,
+   "overflow_px": 0,
+   "menu_collapsed": false,
+   "screenshot": "account__desktop-1280.png"
+  },
+  {
+   "page": "admin-dashboard",
+   "path": "/admin",
+   "role": "admin",
+   "viewport": "desktop-1280",
+   "status": 200,
+   "overflow_px": 0,
+   "menu_collapsed": false,
+   "screenshot": "admin-dashboard__desktop-1280.png"
+  },
+  {
+   "page": "admin-products",
+   "path": "/admin/products",
+   "role": "admin",
+   "viewport": "desktop-1280",
+   "status": 200,
+   "overflow_px": 0,
+   "menu_collapsed": false,
+   "screenshot": "admin-products__desktop-1280.png"
+  },
+  {
+   "page": "admin-orders",
+   "path": "/admin/orders",
+   "role": "admin",
+   "viewport": "desktop-1280",
+   "status": 200,
+   "overflow_px": 0,
+   "menu_collapsed": false,
+   "screenshot": "admin-orders__desktop-1280.png"
+  },
+  {
+   "page": "admin-order-detail",
+   "path": "/admin/orders/1",
+   "role": "admin",
+   "viewport": "desktop-1280",
+   "status": 200,
+   "overflow_px": 0,
+   "menu_collapsed": false,
+   "screenshot": "admin-order-detail__desktop-1280.png"
+  },
+  {
+   "page": "admin-prescriptions",
+   "path": "/admin/prescriptions",
+   "role": "admin",
+   "viewport": "desktop-1280",
+   "status": 200,
+   "overflow_px": 0,
+   "menu_collapsed": false,
+   "screenshot": "admin-prescriptions__desktop-1280.png"
+  },
+  {
+   "page": "admin-inventory",
+   "path": "/admin/inventory",
+   "role": "admin",
+   "viewport": "desktop-1280",
+   "status": 200,
+   "overflow_px": 0,
+   "menu_collapsed": false,
+   "screenshot": "admin-inventory__desktop-1280.png"
+  },
+  {
+   "page": "admin-users",
+   "path": "/admin/users",
+   "role": "admin",
+   "viewport": "desktop-1280",
+   "status": 200,
+   "overflow_px": 0,
+   "menu_collapsed": false,
+   "screenshot": "admin-users__desktop-1280.png"
+  },
+  {
+   "page": "admin-settings",
+   "path": "/admin/settings",
+   "role": "admin",
+   "viewport": "desktop-1280",
+   "status": 200,
+   "overflow_px": 0,
+   "menu_collapsed": false,
+   "screenshot": "admin-settings__desktop-1280.png"
+  }
+ ],
+ "browser_version": "153.0.8010.12"
+}
