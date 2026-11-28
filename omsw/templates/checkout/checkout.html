@@ -5,11 +5,11 @@
 <h1>Checkout</h1>
 {% if declined %}<div class="alert alert-danger" role="alert"><strong>Payment declined.</strong> {{ declined }}</div>{% endif %}
 {% if errors %}<div class="alert alert-danger" role="alert">Check the highlighted fields. Nothing was charged.</div>{% endif %}
-<form method="post" enctype="multipart/form-data" novalidate class="checkout-layout">
+<form method="post" enctype="multipart/form-data" novalidate class="checkout-layout" data-busy="Placing order…">
   {{ csrf() }}
   <div>
     <fieldset class="panel">
-      <legend>1. Delivery address</legend>
+      <legend>Delivery address</legend>
       {% if addresses %}
         {% set chosen = form.get("address_id") or (addresses[0].address_id|string) %}
         {% for a in addresses %}
@@ -27,14 +27,14 @@
 
     {% if needs_rx %}
     <fieldset class="panel">
-      <legend>2. Prescription <span class="badge badge-rx">Rx</span></legend>
+      <legend>Prescription <span class="badge badge-rx">Rx</span></legend>
       <p>Your cart contains prescription medicines. Upload a photo or scan of the prescription. The pharmacist checks it before the order is confirmed; if it is rejected the order is cancelled and any card payment refunded.</p>
       {{ field("prescription", "Prescription file", type="file", errors=errors, attrs='accept="image/jpeg,image/png,application/pdf"', help="JPG, PNG or PDF, at most 5 MB.") }}
     </fieldset>
     {% endif %}
 
     <fieldset class="panel">
-      <legend>{{ 3 if needs_rx else 2 }}. Payment</legend>
+      <legend>Payment</legend>
       {% set method = form.get("payment_method", "CASH_ON_DELIVERY") %}
       <div class="form-check option-row">
         <input class="form-check-input" type="radio" name="payment_method" id="pm-cod" value="CASH_ON_DELIVERY" {% if method == 'CASH_ON_DELIVERY' %}checked{% endif %}>

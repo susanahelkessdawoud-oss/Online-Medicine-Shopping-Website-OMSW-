@@ -1,5 +1,5 @@
 """Storefront controller: home, categories, search, product details (UC-03, UC-04, UC-05)."""
-from flask import Blueprint, abort, render_template, request
+from flask import Blueprint, abort, redirect, render_template, request, url_for
 
 from ..services.catalog import CatalogService
 
@@ -9,6 +9,11 @@ bp = Blueprint("catalog", __name__)
 @bp.route("/")
 def home():
     return render_template("catalog/home.html", categories=CatalogService().categories())
+
+
+@bp.route("/favicon.ico")
+def favicon():
+    return redirect(url_for("static", filename="favicon.svg"), 301)
 
 
 @bp.route("/category/<int:category_id>")

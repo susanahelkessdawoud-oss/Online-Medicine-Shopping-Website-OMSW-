@@ -14,3 +14,15 @@ document.addEventListener("click", function (event) {
     window.print();
   }
 });
+
+// In-flight guard: forms marked data-busy="Label…" disable their submit button after a confirmed submit,
+// so a double click sends one request. The server is safe either way (the second checkout finds an empty cart).
+document.addEventListener("submit", function (event) {
+  var form = event.target;
+  var busy = form.getAttribute("data-busy");
+  if (!busy || event.defaultPrevented) { return; }
+  var button = form.querySelector('[type="submit"]');
+  if (button) {
+    setTimeout(function () { button.disabled = true; button.textContent = busy; }, 0);
+  }
+});
