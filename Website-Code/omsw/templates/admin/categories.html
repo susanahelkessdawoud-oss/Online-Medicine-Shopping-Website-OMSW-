@@ -1,0 +1,40 @@
+{% extends "admin/_base.html" %}
+{% from "_forms.html" import field, csrf %}
+{% block title %}Categories{% endblock %}
+{% block admin %}
+<h1>Categories</h1>
+{% if errors.category %}<div class="alert alert-danger" role="alert">{{ errors.category }}</div>{% endif %}
+<div class="row g-4">
+  <section class="col-lg-7" aria-label="Existing categories">
+    {% if categories %}
+    <ul class="edit-list">
+      {% for c in categories %}
+      <li>
+        <form method="post" action="{{ url_for('admin.rename_category', category_id=c.category_id) }}" class="edit-list__form" novalidate>
+          {{ csrf() }}
+          {{ field("cat" ~ c.category_id ~ "_name", "Name", c.name, errors=errors, input_name="name") }}
+          {{ field("cat" ~ c.category_id ~ "_description", "Description", c.description, errors=errors, required=False, input_name="description") }}
+          <button class="btn btn-outline-primary btn-sm" type="submit">Save</button>
+        </form>
+        <div class="edit-list__side">
+          <span class="meta">{{ c.product_count }} product{{ "s" if c.product_count != 1 }}</span>
+          <form method="post" action="{{ url_for('admin.delete_category', category_id=c.category_id) }}" data-confirm="Remove the category {{ c.name }}?">{{ csrf() }}<button class="btn btn-link btn-sm text-danger p-0" type="submit">Remove</button></form>
+        </div>
+      </li>
+      {% endfor %}
+    </ul>
+    {% else %}<p>No categories yet.</p>{% endif %}
+  </section>
+  <section class="col-lg-5" aria-labelledby="add-cat-h">
+    <div class="panel">
+      <h2 id="add-cat-h">Add a category</h2>
+      <form method="post" novalidate>
+        {{ csrf() }}
+        {{ field("name", "Name", form.get("name"), errors=errors) }}
+        {{ field("description", "Description", form.get("description"), errors=errors, required=False) }}
+        <button class="btn btn-primary" type="submit">Add category</button>
+      </form>
+    </div>
+  </section>
+</div>
+{% endblock %}

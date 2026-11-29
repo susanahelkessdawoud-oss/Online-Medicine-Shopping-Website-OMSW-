@@ -1,0 +1,43 @@
+{% extends "admin/_base.html" %}
+{% from "_forms.html" import csrf, field %}
+{% block title %}Prescriptions{% endblock %}
+{% block admin %}
+<h1>Prescriptions to review</h1>
+{% if error %}<div class="alert alert-warning" role="alert">{{ error }}</div>{% endif %}
+{% if rows %}
+<ul class="review-list">
+{% for r in rows %}
+  <li class="panel review" id="rx{{ r.order_id }}">
+    <div class="review__head">
+      <h2><a href="{{ url_for('admin_orders.order_detail', order_id=r.order_id) }}">{{ r.order_number }}</a></h2>
+      <span class="meta">{{ r.full_name }} · {{ r.email }} · uploaded {{ r.uploaded_at[:16] }} UTC</span>
+    </div>
+    <div class="review__body">
+      <div class="review__file">
+        {% if r.content_type in ('image/jpeg', 'image/png') %}
+          <img src="{{ url_for('orders.prescription_file', prescription_id=r.prescription_id) }}" alt="Prescription for order {{ r.order_number }}">
+        {% else %}
+          <p class="meta">PDF file</p>
+        {% endif %}
+        <a href="{{ url_for('orders.prescription_file', prescription_id=r.prescription_id) }}" target="_blank" rel="noopener">Open file in a new tab</a>
+      </div>
+      <div>
+        <p><strong>Prescription items:</strong> {{ r.rx_items }}</p>
+        <p class="meta">Total {{ r.total_amount|money }} · {{ "card, paid" if r.payment_method == 'CARD' else "cash on delivery" }}</p>
+        <div class="review__actions">
+          <form method="post" action="{{ url_for('admin_orders.approve', order_id=r.order_id) }}">
+            {{ csrf() }}<button type="submit" class="btn btn-primary">Approve and confirm order</button>
+          </form>
+          <form method="post" action="{{ url_for('admin_orders.reject', order_id=r.order_id) }}" data-confirm="Reject this prescription? The order is cancelled and any card payment refunded." novalidate>
+            {{ csrf() }}
+            {{ field("reason" ~ r.order_id, "Reason for rejection (sent to the customer)", errors=errors, input_name="reason") }}
+            <button type="submit" class="btn btn-outline-danger">Reject</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </li>
+{% endfor %}
+</ul>
+{% else %}<div class="empty-state"><p>No prescriptions waiting for review.</p></div>{% endif %}
+{% endblock %}

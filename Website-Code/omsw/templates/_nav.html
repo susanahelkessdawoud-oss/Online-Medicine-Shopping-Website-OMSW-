@@ -1,0 +1,27 @@
+{% from "_icons.html" import icon %}
+{% set user = current_user() %}
+<ul class="navbar-nav ms-auto align-items-lg-center">
+  {% if user and user.role == 'ADMIN' %}
+    <li class="nav-item"><a class="nav-link" href="{{ url_for('admin.dashboard') }}">{{ icon("pulse") }}<span>Admin</span></a></li>
+    <li class="nav-item"><a class="nav-link" href="{{ url_for('catalog.home') }}">{{ icon("home") }}<span>View store</span></a></li>
+  {% else %}
+    <li class="nav-item"><a class="nav-link" href="{{ url_for('catalog.home') }}">{{ icon("home") }}<span>Shop</span></a></li>
+    <li class="nav-item"><a class="nav-link" href="{{ url_for('catalog.search') }}">{{ icon("grid") }}<span>Search</span></a></li>
+    {% if user %}
+      <li class="nav-item"><a class="nav-link" href="/orders">{{ icon("package") }}<span>My orders</span></a></li>
+      <li class="nav-item"><a class="nav-link" href="{{ url_for('account.profile') }}">{{ icon("user") }}<span>My account</span></a></li>
+      <li class="nav-item"><a class="nav-link nav-cart" href="{{ url_for('cart.view') }}">{{ icon("cart") }}<span>Cart</span>{% set n = cart_count() %}{% if n %} <span class="cart-count" aria-label="{{ n }} items">{{ n }}</span>{% endif %}</a></li>
+    {% endif %}
+  {% endif %}
+  {% if user %}
+    <li class="nav-item">
+      <form method="post" action="{{ url_for('auth.logout') }}" class="d-inline">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button type="submit" class="btn btn-link nav-link">{{ icon("logout") }}<span>Log out</span></button>
+      </form>
+    </li>
+  {% else %}
+    <li class="nav-item"><a class="nav-link" href="{{ url_for('auth.login') }}">{{ icon("login") }}<span>Log in</span></a></li>
+    <li class="nav-item"><a class="btn btn-primary btn-sm nav-cta" href="{{ url_for('auth.register') }}">Create account</a></li>
+  {% endif %}
+</ul>

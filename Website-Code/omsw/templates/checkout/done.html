@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Order {{ order.order_number }}{% endblock %}
+{% block content %}
+{% set b = status_badge(order.status) %}
+<section class="narrow confirmation">
+  <p class="eyebrow">Thank you</p>
+  <h1>Order {{ order.order_number }} received</h1>
+  <p>Status: <span class="badge status status--{{ b.cls }}">{{ b.label }}</span></p>
+  {% if order.status == 'AWAITING_RX' %}
+    <p>Our pharmacist will check your prescription. We will e-mail you when it is approved and the order is confirmed.</p>
+  {% else %}
+    <p>We will e-mail you when the order is confirmed and again when it ships.</p>
+  {% endif %}
+  <p>Total: <strong>{{ order.total_amount|money }}</strong> · {{ "Paid by card" if order.payment_method == 'CARD' else "Pay cash on delivery" }}</p>
+  <a class="btn btn-primary" href="/orders/{{ order.order_id }}">View order</a>
+  <a class="btn btn-link" href="/">Continue shopping</a>
+</section>
+{% endblock %}

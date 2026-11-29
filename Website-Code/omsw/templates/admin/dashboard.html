@@ -1,0 +1,40 @@
+{% extends "admin/_base.html" %}
+{% from "_icons.html" import icon %}
+{% block title %}Dashboard{% endblock %}
+{% block admin %}
+<h1>Dashboard</h1>
+<ul class="stat-row">
+  <li class="stat"><a href="/admin/prescriptions"><span class="stat__icon">{{ icon("rx") }}</span><span class="stat__value">{{ pending_rx }}</span><span class="stat__label">Prescriptions to review</span></a></li>
+  <li class="stat"><a href="/admin/orders?status=PENDING"><span class="stat__icon">{{ icon("clock") }}</span><span class="stat__value">{{ counts.get('PENDING', 0) }}</span><span class="stat__label">Orders to confirm</span></a></li>
+  <li class="stat"><a href="/admin/orders?status=CONFIRMED"><span class="stat__icon">{{ icon("truck") }}</span><span class="stat__value">{{ counts.get('CONFIRMED', 0) }}</span><span class="stat__label">Orders to ship</span></a></li>
+  <li class="stat"><a href="/admin/inventory"><span class="stat__icon">{{ icon("alert") }}</span><span class="stat__value">{{ alerts|length }}</span><span class="stat__label">Low-stock alerts</span></a></li>
+</ul>
+<div class="row g-4">
+  <section class="col-xxl-6 col-12" aria-labelledby="alerts-h">
+    <div class="panel">
+      <h2 id="alerts-h">Low-stock alerts</h2>
+      {% if alerts %}
+      <div class="table-responsive">
+      <table class="table table-sm">
+        <thead><tr><th scope="col">Product</th><th scope="col" class="num">In stock</th><th scope="col" class="num">Reorder at</th><th scope="col">Since</th></tr></thead>
+        <tbody>{% for a in alerts %}<tr><td>{{ a.name }}</td><td class="num">{{ a.quantity_in_stock }}</td><td class="num">{{ a.reorder_level }}</td><td>{{ a.created_at[:16] }}</td></tr>{% endfor %}</tbody>
+      </table>
+      </div>
+      {% else %}<p>No open alerts. Every product is above its reorder level.</p>{% endif %}
+    </div>
+  </section>
+  <section class="col-xxl-6 col-12" aria-labelledby="recent-h">
+    <div class="panel">
+      <h2 id="recent-h">Latest orders</h2>
+      {% if recent %}
+      <div class="table-responsive">
+      <table class="table table-sm">
+        <thead><tr><th scope="col">Order</th><th scope="col">Customer</th><th scope="col">Status</th><th scope="col" class="num">Total</th></tr></thead>
+        <tbody>{% for o in recent %}{% set b = status_badge(o.status) %}<tr><td><a href="/admin/orders/{{ o.order_id }}">{{ o.order_number }}</a></td><td>{{ o.full_name }}</td><td><span class="badge status status--{{ b.cls }}">{{ b.label }}</span></td><td class="num">{{ o.total_amount|money }}</td></tr>{% endfor %}</tbody>
+      </table>
+      </div>
+      {% else %}<p>No orders yet.</p>{% endif %}
+    </div>
+  </section>
+</div>
+{% endblock %}

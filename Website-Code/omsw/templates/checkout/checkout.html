@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% from "_forms.html" import field, csrf %}
+{% block title %}Checkout{% endblock %}
+{% block content %}
+<h1>Checkout</h1>
+{% if declined %}<div class="alert alert-danger" role="alert"><strong>Payment declined.</strong> {{ declined }}</div>{% endif %}
+{% if errors %}<div class="alert alert-danger" role="alert">Check the highlighted fields. Nothing was charged.</div>{% endif %}
+<form method="post" enctype="multipart/form-data" novalidate class="checkout-layout" data-busy="Placing order…">
+  {{ csrf() }}
+  <div>
+    <fieldset class="panel">
+      <legend>Delivery address</legend>
+      {% if addresses %}
+        {% set chosen = form.get("address_id") or (addresses[0].address_id|string) %}
+        {% for a in addresses %}
+        <div class="form-check option-row">
+          <input class="form-check-input" type="radio" name="address_id" id="addr{{ a.address_id }}" value="{{ a.address_id }}" {% if chosen == a.address_id|string %}checked{% endif %}>
+          <label class="form-check-label" for="addr{{ a.address_id }}"><strong>{{ a.street }}</strong>, {{ a.city }}{% if a.phone %} · {{ a.phone }}{% endif %}</label>
+        </div>
+        {% endfor %}
+      {% else %}
+        <p>You have no saved address yet.</p>
+      {% endif %}
+      {% if errors.address_id %}<div id="address_id-error" class="invalid-feedback d-block">{{ errors.address_id }}</div>{% endif %}
+      <p class="meta"><a href="{{ url_for('account.profile') }}#addr-h">Add or edit addresses</a> (your cart is kept).</p>
+    </fieldset>
+
+    {% if needs_rx %}
+    <fieldset class="panel">
+      <legend>Prescription <span class="badge badge-rx">Rx</span></legend>
+      <p>Your cart contains prescription medicines. Upload a photo or scan of the prescription. The pharmacist checks it before the order is confirmed; if it is rejected the order is cancelled and any card payment refunded.</p>
+      {{ field("prescription", "Prescription file", type="file", errors=errors, attrs='accept="image/jpeg,image/png,application/pdf"', help="JPG, PNG or PDF, at most 5 MB.") }}
+    </fieldset>
+    {% endif %}
+
+    <fieldset class="panel">
+      <legend>Payment</legend>
+      {% set method = form.get("payment_method", "CASH_ON_DELIVERY") %}
+      <div class="form-check option-row">
+        <input class="form-check-input" type="radio" name="payment_method" id="pm-cod" value="CASH_ON_DELIVERY" {% if method == 'CASH_ON_DELIVERY' %}checked{% endif %}>
+        <label class="form-check-label" for="pm-cod">Cash on delivery</label>
+      </div>
+      <div class="form-check option-row">
+        <input class="form-check-input" type="radio" name="payment_method" id="pm-card" value="CARD" {% if method == 'CARD' %}checked{% endif %} aria-controls="card-fields">
+        <label class="form-check-label" for="pm-card">Credit card</label>
+      </div>
+      {% if errors.payment_method %}<div class="invalid-feedback d-block">{{ errors.payment_method }}</div>{% endif %}
+      <div id="card-fields" class="card-fields">
+        {% if test_mode %}<p class="test-mode" role="note"><strong>Test mode:</strong> no real card is charged. Use 4242 4242 4242 4242 to approve or 4000 0000 0000 0002 to see a decline.</p>{% endif %}
+        {{ field("card_name", "Name on card", form.get("card_name"), errors=errors, autocomplete="cc-name", required=False) }}
+        {{ field("card_number", "Card number", "", errors=errors, autocomplete="cc-number", required=False, attrs='inputmode="numeric"') }}
+        <div class="row g-3">
+          <div class="col-6">{{ field("card_expiry", "Expiry (MM/YY)", form.get("card_expiry"), errors=errors, autocomplete="cc-exp", required=False) }}</div>
+          <div class="col-6">{{ field("card_cvc", "Security code", "", errors=errors, autocomplete="cc-csc", required=False, attrs='inputmode="numeric"') }}</div>
+        </div>
+        <p class="meta">Card details go to the payment gateway only. We keep the transaction reference, never the card number or code.</p>
+      </div>
+    </fieldset>
+  </div>
+  <aside class="panel bill" aria-labelledby="sum-h">
+    <h2 id="sum-h">Order summary</h2>
+    <ul class="summary-lines">
+      {% for l in lines %}<li><span>{{ l.quantity }} × {{ l.name }}{% if l.requires_prescription %} <span class="badge badge-rx">Rx</span>{% endif %}</span><span class="num">{{ l.line_total|money }}</span></li>{% endfor %}
+    </ul>
+    {% include "cart/_bill.html" %}
+    <button type="submit" class="btn btn-primary w-100">Place order</button>
+    <a class="btn btn-link w-100" href="{{ url_for('cart.view') }}">Back to cart</a>
+  </aside>
+</form>
+{% endblock %}

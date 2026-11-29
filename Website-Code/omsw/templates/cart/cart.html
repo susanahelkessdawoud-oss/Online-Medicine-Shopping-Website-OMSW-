@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% from "_forms.html" import csrf %}
+{% block title %}Your cart{% endblock %}
+{% block content %}
+<h1>Your cart</h1>
+{% if error %}<div class="alert alert-danger" role="alert">{{ error }}</div>{% endif %}
+{% if lines %}
+<div class="cart-layout">
+  <section aria-label="Cart items">
+    <ul class="cart-lines">
+    {% for l in lines %}
+      {% set problem = problems.get(l.product_id) or l.problem %}
+      <li class="cart-line{% if problem %} cart-line--problem{% endif %}">
+        <div class="cart-line__info">
+          <a href="{{ url_for('catalog.product', product_id=l.product_id) }}" class="cart-line__name">{{ l.name }}</a>
+          {% if l.requires_prescription %}<span class="badge badge-rx" title="Prescription required">Rx</span>{% endif %}
+          <div class="meta">{{ l.price|money }} each</div>
+          {% if problem %}<div class="cart-line__problem" role="alert">{{ problem }}</div>{% endif %}
+        </div>
+        <form method="post" action="{{ url_for('cart.update', product_id=l.product_id) }}" class="cart-line__qty" novalidate>
+          {{ csrf() }}
+          <label for="qty-{{ l.product_id }}" class="visually-hidden">Quantity of {{ l.name }}</label>
+          <input type="number" id="qty-{{ l.product_id }}" name="quantity" value="{{ l.quantity }}" min="1" max="{{ max_qty }}" step="1" class="form-control form-control-sm" data-stepper>
+          <button type="submit" class="btn btn-sm btn-outline-primary">Update</button>
+        </form>
+        <div class="cart-line__total num">{{ l.line_total|money }}</div>
+        <form method="post" action="{{ url_for('cart.remove', product_id=l.product_id) }}">
+          {{ csrf() }}<button type="submit" class="btn btn-link btn-sm text-danger p-0">Remove<span class="visually-hidden"> {{ l.name }}</span></button>
+        </form>
+      </li>
+    {% endfor %}
+    </ul>
+  </section>
+  <aside class="panel bill" aria-labelledby="bill-h">
+    <h2 id="bill-h">Order summary</h2>
+    {% include "cart/_bill.html" %}
+    {% if lines|selectattr("requires_prescription")|list %}
+      <p class="meta"><span class="badge badge-rx">Rx</span> Your cart has prescription medicines. You will upload the prescription at checkout.</p>
+    {% endif %}
+    <a class="btn btn-primary w-100" href="{{ url_for('checkout.checkout') }}">Go to checkout</a>
+    <a class="btn btn-link w-100" href="/">Continue shopping</a>
+  </aside>
+</div>
+{% else %}
+<div class="empty-state">
+  <p>Your cart is empty.</p>
+  <a class="btn btn-primary" href="/">Continue shopping</a>
+</div>
+{% endif %}
+{% endblock %}

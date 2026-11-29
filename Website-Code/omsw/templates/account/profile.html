@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+{% from "_forms.html" import field, csrf %}
+{% from "_icons.html" import icon %}
+{% block title %}My account{% endblock %}
+{% block content %}
+<section class="account-hero" aria-labelledby="welcome-h">
+  <div>
+    <p class="eyebrow">My account</p>
+    <h1 id="welcome-h">Welcome back, {{ user.full_name.split(' ')[0] }}</h1>
+    <p class="meta">Manage your orders, profile and delivery addresses.</p>
+  </div>
+  <ul class="stat-row stat-row--compact">
+    <li class="stat"><a href="/orders"><span class="stat__icon">{{ icon("package") }}</span><span class="stat__value" data-stat="orders-total">{{ summary.total }}</span><span class="stat__label">Total orders</span></a></li>
+    <li class="stat"><a href="/orders"><span class="stat__icon">{{ icon("clock") }}</span><span class="stat__value" data-stat="orders-open">{{ summary.open }}</span><span class="stat__label">Open orders</span></a></li>
+    <li class="stat"><a href="{{ url_for('cart.view') }}"><span class="stat__icon">{{ icon("cart") }}</span><span class="stat__value">{{ cart_count() }}</span><span class="stat__label">Items in cart</span></a></li>
+  </ul>
+</section>
+<section class="panel" aria-labelledby="recent-h">
+  <div class="section__head"><h2 id="recent-h">Recent orders</h2><a href="/orders">View all {{ icon("chevron") }}</a></div>
+  {% if summary.recent %}
+  <div class="table-responsive">
+  <table class="table">
+    <thead><tr><th scope="col">Order</th><th scope="col">Date</th><th scope="col">Status</th><th scope="col" class="num">Total</th></tr></thead>
+    <tbody>{% for o in summary.recent %}{% set b = status_badge(o.status) %}<tr><td><a href="/orders/{{ o.order_id }}">{{ o.order_number }}</a></td><td>{{ o.order_date[:10] }}</td><td><span class="badge status status--{{ b.cls }}">{{ b.label }}</span></td><td class="num">{{ o.total_amount|money }}</td></tr>{% endfor %}</tbody>
+  </table>
+  </div>
+  {% else %}
+  <p>You have not placed any orders yet. <a href="/">Start shopping</a></p>
+  {% endif %}
+</section>
+<div class="row g-4">
+  <section class="col-lg-6" aria-labelledby="profile-h">
+    <div class="panel">
+      <h2 id="profile-h">Profile</h2>
+      <p class="meta">E-mail: {{ user.email }}</p>
+      <form method="post" action="{{ url_for('account.profile') }}" novalidate>
+        {{ csrf() }}
+        {{ field("full_name", "Full name", form.get("full_name", user.full_name), errors=errors, autocomplete="name") }}
+        {{ field("phone", "Mobile phone", form.get("phone", user.phone), type="tel", errors=errors, autocomplete="tel") }}
+        <button type="submit" class="btn btn-primary">Save profile</button>
+      </form>
+    </div>
+    <div class="panel">
+      <h2>Change password</h2>
+      <form method="post" action="{{ url_for('account.change_password') }}" novalidate>
+        {{ csrf() }}
+        {{ field("current_password", "Current password", type="password", errors=errors, autocomplete="current-password") }}
+        {{ field("password", "New password", type="password", errors=errors, autocomplete="new-password",
+                 help="At least 8 characters, with at least one letter and one digit.") }}
+        {{ field("confirm_password", "Repeat new password", type="password", errors=errors, autocomplete="new-password") }}
+        <button type="submit" class="btn btn-outline-primary">Change password</button>
+      </form>
+    </div>
+  </section>
+  <section class="col-lg-6" aria-labelledby="addr-h">
+    <div class="panel">
+      <h2 id="addr-h">Delivery addresses</h2>
+      {% if addresses %}
+        <ul class="address-list">
+        {% for a in addresses %}
+          <li>
+            <div><strong>{{ a.street }}</strong>, {{ a.city }}{% if a.phone %} · {{ a.phone }}{% endif %}
+              {% if a.is_default %}<span class="badge text-bg-secondary">Default</span>{% endif %}</div>
+            <div class="row-actions">
+              <a href="{{ url_for('account.edit_address', address_id=a.address_id) }}">Edit</a>
+              {% if not a.is_default %}
+              <form method="post" action="{{ url_for('account.default_address', address_id=a.address_id) }}">{{ csrf() }}<button class="btn btn-link p-0" type="submit">Make default</button></form>
+              {% endif %}
+              <form method="post" action="{{ url_for('account.delete_address', address_id=a.address_id) }}" data-confirm="Delete this address?">{{ csrf() }}<button class="btn btn-link p-0 text-danger" type="submit">Delete</button></form>
+            </div>
+          </li>
+        {% endfor %}
+        </ul>
+      {% else %}
+        <p>No saved addresses yet. Add one to use at checkout.</p>
+      {% endif %}
+      <h3>Add an address</h3>
+      <form method="post" action="{{ url_for('account.add_address') }}" novalidate>
+        {{ csrf() }}
+        {{ field("new_street", "Street and building", form.get("street"), errors=errors, autocomplete="street-address", input_name="street") }}
+        {{ field("new_city", "City", form.get("city"), errors=errors, autocomplete="address-level2", input_name="city") }}
+        {{ field("new_phone", "Phone for delivery", form.get("phone"), type="tel", errors=errors, required=False, input_name="phone") }}
+        <button type="submit" class="btn btn-outline-primary">Add address</button>
+      </form>
+    </div>
+    <div class="panel panel-danger">
+      <h2>Remove my personal data</h2>
+      <p>Your name, e-mail, phone and addresses are erased and you can no longer log in. Orders, payments and prescriptions are kept for 3 years as the law requires. Not possible while you have open orders.</p>
+      <form method="post" action="{{ url_for('account.remove') }}" data-confirm="Remove your personal data? This cannot be undone." novalidate>
+        {{ csrf() }}
+        {{ field("remove_password", "Confirm with your password", type="password", errors=errors, autocomplete="current-password", input_name="password") }}
+        <button type="submit" class="btn btn-outline-danger">Remove my data</button>
+      </form>
+    </div>
+  </section>
+</div>
+{% endblock %}

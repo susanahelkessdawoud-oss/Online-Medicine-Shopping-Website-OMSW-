@@ -1,0 +1,30 @@
+{% extends "admin/_base.html" %}
+{% block title %}Orders{% endblock %}
+{% block admin %}
+<h1>Orders</h1>
+<form method="get" class="filter-bar" aria-label="Filter orders">
+  <div><label for="status" class="form-label">Status</label>
+    <select id="status" name="status" class="form-select"><option value="">All</option>
+      {% for s in statuses %}<option value="{{ s }}" {% if f.status == s %}selected{% endif %}>{{ status_badge(s).label }}</option>{% endfor %}
+    </select></div>
+  <div><label for="from" class="form-label">From</label><input type="date" id="from" name="from" class="form-control" value="{{ f['from'] }}"></div>
+  <div><label for="to" class="form-label">To</label><input type="date" id="to" name="to" class="form-control" value="{{ f.to }}"></div>
+  <div class="filter-bar__grow"><label for="customer" class="form-label">Customer or order number</label><input type="search" id="customer" name="customer" class="form-control" value="{{ f.customer }}"></div>
+  <div class="align-self-end"><button type="submit" class="btn btn-primary">Filter</button> <a href="{{ url_for('admin_orders.orders') }}" class="btn btn-link">Clear</a></div>
+</form>
+{% if orders %}
+<div class="table-responsive">
+<table class="table align-middle">
+  <thead><tr><th scope="col">Order</th><th scope="col">Date</th><th scope="col">Customer</th><th scope="col">Payment</th><th scope="col" class="num">Total</th><th scope="col">Status</th></tr></thead>
+  <tbody>
+  {% for o in orders %}{% set b = status_badge(o.status) %}
+    <tr><td><a href="{{ url_for('admin_orders.order_detail', order_id=o.order_id) }}">{{ o.order_number }}</a>{% if o.rx_status %} <span class="badge badge-rx">Rx</span>{% endif %}</td>
+      <td>{{ o.order_date[:16] }}</td><td>{{ o.full_name }}<div class="meta">{{ o.email }}</div></td>
+      <td>{{ "Card" if o.payment_method == 'CARD' else "Cash" }}</td><td class="num">{{ o.total_amount|money }}</td>
+      <td><span class="badge status status--{{ b.cls }}">{{ b.label }}</span></td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% else %}<div class="empty-state"><p>No orders match these filters.</p></div>{% endif %}
+{% endblock %}

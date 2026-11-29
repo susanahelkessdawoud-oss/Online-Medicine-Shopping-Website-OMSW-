@@ -1,0 +1,34 @@
+{% extends "admin/_base.html" %}
+{% from "_forms.html" import csrf %}
+{% block title %}Customers{% endblock %}
+{% block admin %}
+<h1>Customers</h1>
+<form class="search-bar" role="search" method="get">
+  <label for="q" class="visually-hidden">Search customers</label>
+  <input type="search" id="q" name="q" class="form-control" value="{{ q }}" placeholder="Name, e-mail or phone">
+  <button class="btn btn-outline-primary" type="submit">Search</button>
+</form>
+{% if users %}
+<div class="table-responsive">
+<table class="table align-middle">
+  <thead><tr><th scope="col">Name</th><th scope="col">E-mail</th><th scope="col">Phone</th><th scope="col">Registered</th><th scope="col" class="num">Orders</th><th scope="col">Status</th><th scope="col"><span class="visually-hidden">Actions</span></th></tr></thead>
+  <tbody>
+  {% for u in users %}
+    <tr>
+      <td><a href="{{ url_for('admin_users.user_detail', user_id=u.user_id) }}">{{ u.full_name }}</a></td>
+      <td>{{ u.email }}</td><td>{{ u.phone or "—" }}</td><td>{{ u.created_at[:10] }}</td>
+      <td class="num" data-orders="{{ u.order_count }}">{{ u.order_count }}</td>
+      <td>{% if u.is_active %}<span class="badge status status--delivered">Active</span>{% else %}<span class="badge status status--cancelled">Inactive</span>{% endif %}</td>
+      <td>
+        <form method="post" action="{{ url_for('admin_users.set_active', user_id=u.user_id) }}"{% if u.is_active %} data-confirm="Deactivate {{ u.full_name }}? They will be logged out and cannot log in."{% endif %}>
+          {{ csrf() }}<input type="hidden" name="active" value="{{ 0 if u.is_active else 1 }}">
+          <button type="submit" class="btn btn-link btn-sm p-0{% if u.is_active %} text-danger{% endif %}">{{ "Deactivate" if u.is_active else "Activate" }}<span class="visually-hidden"> {{ u.full_name }}</span></button>
+        </form>
+      </td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% else %}<div class="empty-state"><p>{% if q %}No customers match “{{ q }}”.{% else %}No customers yet.{% endif %}</p></div>{% endif %}
+{% endblock %}

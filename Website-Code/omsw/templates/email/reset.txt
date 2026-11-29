@@ -1,0 +1,9 @@
+Hello {{ name }},
+
+We received a request to reset your OMSW password. Open this link to choose a new password:
+
+{{ base_url }}/reset/{{ token }}
+
+The link is valid for {{ minutes }} minutes and can be used once. If you did not ask for a reset, ignore this e-mail; your password stays the same.
+
+OMSW — Online Medicine Shopping Website

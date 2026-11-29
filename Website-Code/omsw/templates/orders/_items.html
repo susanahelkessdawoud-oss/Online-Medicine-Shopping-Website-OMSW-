@@ -1,0 +1,13 @@
+<div class="table-responsive">
+<table class="table items-table">
+  <thead><tr><th scope="col">Item</th><th scope="col" class="num">Qty</th><th scope="col" class="num">Unit price</th><th scope="col" class="num">Line total</th></tr></thead>
+  <tbody>
+    {% for i in items %}<tr><td>{{ i.name }}{% if i.requires_prescription %} <span class="badge badge-rx">Rx</span>{% endif %}</td><td class="num">{{ i.quantity }}</td><td class="num">{{ i.unit_price|money }}</td><td class="num">{{ i.line_total|money }}</td></tr>{% endfor %}
+  </tbody>
+  <tfoot>
+    <tr><th scope="row" colspan="3" class="num">Subtotal</th><td class="num">{{ order.subtotal|money }}</td></tr>
+    <tr><th scope="row" colspan="3" class="num">Delivery</th><td class="num">{% if order.delivery_fee == 0 %}Free{% else %}{{ order.delivery_fee|money }}{% endif %}</td></tr>
+    <tr class="total-row"><th scope="row" colspan="3" class="num">Total</th><td class="num">{{ order.total_amount|money }}</td></tr>
+  </tfoot>
+</table>
+</div>

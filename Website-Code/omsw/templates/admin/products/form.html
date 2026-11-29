@@ -1,0 +1,38 @@
+{% extends "admin/_base.html" %}
+{% from "_forms.html" import field, select, textarea, csrf %}
+{% block title %}{{ "Edit " ~ product.name if product else "Add product" }}{% endblock %}
+{% block admin %}
+<h1>{{ "Edit product" if product else "Add product" }}</h1>
+{% if errors %}<div class="alert alert-danger" role="alert">Nothing was saved. Correct the highlighted fields.</div>{% endif %}
+<form method="post" enctype="multipart/form-data" novalidate class="form-grid">
+  {{ csrf() }}
+  <div class="form-grid__main">
+    {{ field("name", "Product name", form.get("name"), errors=errors) }}
+    {% set cat_options = [] %}{% for c in categories %}{% set _ = cat_options.append((c.category_id, c.name)) %}{% endfor %}
+    {{ select("category_id", "Category", cat_options, form.get("category_id"), errors=errors) }}
+    {{ field("manufacturer", "Manufacturer", form.get("manufacturer"), errors=errors, required=False) }}
+    {{ field("dosage_form", "Dosage form", form.get("dosage_form"), errors=errors, required=False, help="For example Tablet, Syrup, Capsule, Cream.") }}
+    {{ textarea("description", "Description", form.get("description"), errors=errors) }}
+  </div>
+  <div class="form-grid__side">
+    {{ field("price", "Price (EGP)", form.get("price"), type="text", errors=errors, attrs='inputmode="decimal"') }}
+    {% if not product %}
+      {{ field("initial_stock", "Initial stock (units)", form.get("initial_stock"), type="number", errors=errors, attrs='min="0" step="1"') }}
+    {% else %}
+      <p class="meta">In stock: <strong>{{ product.quantity_in_stock }}</strong> units. Use <a href="/admin/inventory">Inventory → Restock</a> to add received stock.</p>
+    {% endif %}
+    {{ field("reorder_level", "Reorder level (units)", form.get("reorder_level"), type="number", errors=errors, attrs='min="0" step="1"', help="A low-stock alert is raised at or below this quantity.") }}
+    {{ field("expiry_date", "Expiry date", form.get("expiry_date"), type="date", errors=errors) }}
+    <div class="form-check mb-3">
+      <input class="form-check-input" type="checkbox" id="requires_prescription" name="requires_prescription" value="1" {% if form.get("requires_prescription") in (1, "1", True) %}checked{% endif %}>
+      <label class="form-check-label" for="requires_prescription">Prescription required (Rx)</label>
+    </div>
+    {% if product and product.image_url %}<img class="thumb" src="{{ product.image_url }}" alt="Current image of {{ product.name }}">{% endif %}
+    {{ field("image", "Image" if not product else "Replace image", type="file", errors=errors, required=False, attrs='accept="image/jpeg,image/png,image/webp"', help="JPG, PNG or WebP, at most 2 MB.") }}
+  </div>
+  <div class="form-grid__actions">
+    <button type="submit" class="btn btn-primary">{{ "Save product" if product else "Add product" }}</button>
+    <a class="btn btn-link" href="{{ url_for('admin.products') }}">Back to products</a>
+  </div>
+</form>
+{% endblock %}

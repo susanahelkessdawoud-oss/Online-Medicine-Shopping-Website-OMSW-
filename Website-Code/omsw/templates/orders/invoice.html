@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Invoice {{ order.order_number }}</title>
+  <link rel="icon" href="{{ url_for('static', filename='favicon.svg') }}" type="image/svg+xml">
+  <link rel="stylesheet" href="{{ url_for('static', filename='vendor/bootstrap-5.3.9/css/bootstrap.min.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/omsw.css') }}">
+</head>
+<body class="invoice-page">
+<main class="invoice">
+  <header class="invoice__head">
+    <div><p class="invoice__brand">OMSW<span class="brand-sub">pharmacy</span></p><p class="meta">Online Medicine Shopping Website</p></div>
+    <div class="invoice__id"><h1>Invoice</h1><p>{{ order.order_number }}</p><p>{{ order.order_date[:10] }}</p></div>
+  </header>
+  <section class="invoice__parties">
+    <div><h2>Customer</h2><p>{{ order.full_name }}<br>{{ order.email }}</p></div>
+    <div><h2>Delivery address</h2><p>{{ order.shipping_address }}{% if order.shipping_phone %}<br>{{ order.shipping_phone }}{% endif %}</p></div>
+    <div><h2>Payment</h2><p>{{ "Credit card" if order.payment_method == 'CARD' else "Cash on delivery" }}{% if payment %}<br>{{ status_badge(payment.status).label }}{% if payment.transaction_ref %} · ref {{ payment.transaction_ref }}{% endif %}{% endif %}</p></div>
+  </section>
+  {% include "orders/_items.html" %}
+  <p class="meta">Order status: {{ status_badge(order.status).label }}. Prices are those at the time of the order.</p>
+  <p class="no-print"><button type="button" class="btn btn-primary" data-print>Print</button> <a class="btn btn-link" href="{{ url_for('orders.order_detail', order_id=order.order_id) if current_user().role == 'CUSTOMER' else url_for('admin_orders.order_detail', order_id=order.order_id) }}">Back</a></p>
+</main>
+<script src="{{ url_for('static', filename='js/omsw.js') }}"></script>
+</body>
+</html>

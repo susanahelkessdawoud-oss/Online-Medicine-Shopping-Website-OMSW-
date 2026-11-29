@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% from "_forms.html" import field, csrf %}
+{% block title %}Resend verification link{% endblock %}
+{% block content %}
+<section class="narrow">
+  <h1>Resend verification link</h1>
+  <form method="post" novalidate>
+    {{ csrf() }}
+    {{ field("email", "E-mail you registered with", type="email", autocomplete="email") }}
+    <button type="submit" class="btn btn-primary">Send link</button>
+  </form>
+</section>
+{% endblock %}

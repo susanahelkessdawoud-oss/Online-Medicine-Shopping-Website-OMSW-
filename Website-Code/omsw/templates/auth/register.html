@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% from "_forms.html" import field, csrf %}
+{% block title %}Create account{% endblock %}
+{% block content %}
+<section class="narrow auth-card">
+  <nav class="auth-tabs" aria-label="Log in or register"><a href="{{ url_for('auth.login') }}">Log in</a><a href="{{ url_for('auth.register') }}" aria-current="page">Register</a></nav>
+  <h1>Create an account</h1>
+  <p class="lead-muted">You need an account to order. We will e-mail you a link to activate it.</p>
+  {% if errors %}<div class="alert alert-danger" role="alert">Check the highlighted fields.</div>{% endif %}
+  <form method="post" novalidate>
+    {{ csrf() }}
+    {{ field("full_name", "Full name", form.get("full_name"), errors=errors, autocomplete="name") }}
+    {{ field("email", "E-mail", form.get("email"), type="email", errors=errors, autocomplete="email") }}
+    {{ field("phone", "Mobile phone", form.get("phone"), type="tel", errors=errors, autocomplete="tel") }}
+    {{ field("password", "Password", type="password", errors=errors, autocomplete="new-password",
+             help="At least 8 characters, with at least one letter and one digit.") }}
+    {{ field("confirm_password", "Repeat password", type="password", errors=errors, autocomplete="new-password") }}
+    <button type="submit" class="btn btn-primary">Create account</button>
+  </form>
+  <p class="aside">Already registered? <a href="{{ url_for('auth.login') }}">Log in</a></p>
+</section>
+{% endblock %}

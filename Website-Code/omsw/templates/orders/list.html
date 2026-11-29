@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}My orders{% endblock %}
+{% block content %}
+<h1>My orders</h1>
+{% if orders %}
+<div class="table-responsive">
+<table class="table align-middle">
+  <thead><tr><th scope="col">Order</th><th scope="col">Date</th><th scope="col" class="num">Total</th><th scope="col">Status</th></tr></thead>
+  <tbody>
+  {% for o in orders %}{% set b = status_badge(o.status) %}
+    <tr><td><a href="{{ url_for('orders.order_detail', order_id=o.order_id) }}">{{ o.order_number }}</a></td><td>{{ o.order_date[:10] }}</td><td class="num">{{ o.total_amount|money }}</td><td><span class="badge status status--{{ b.cls }}">{{ b.label }}</span></td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% else %}
+<div class="empty-state"><p>You have not placed any orders yet.</p><a class="btn btn-primary" href="/">Start shopping</a></div>
+{% endif %}
+{% endblock %}

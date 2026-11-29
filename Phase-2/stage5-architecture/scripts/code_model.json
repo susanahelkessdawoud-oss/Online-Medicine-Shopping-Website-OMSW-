@@ -1,0 +1,1141 @@
+{
+ "blueprints": {
+  "account": {
+   "name": "account",
+   "prefix": "/account",
+   "module": "omsw/controllers/account.py",
+   "routes": [
+    {
+     "fn": "profile",
+     "url": "/account",
+     "methods": [
+      "GET",
+      "POST"
+     ],
+     "guards": [
+      "role_required('CUSTOMER')"
+     ]
+    },
+    {
+     "fn": "change_password",
+     "url": "/account/password",
+     "methods": [
+      "POST"
+     ],
+     "guards": [
+      "role_required('CUSTOMER')"
+     ]
+    },
+    {
+     "fn": "add_address",
+     "url": "/account/addresses",
+     "methods": [
+      "POST"
+     ],
+     "guards": [
+      "role_required('CUSTOMER')"
+     ]
+    },
+    {
+     "fn": "edit_address",
+     "url": "/account/addresses/<int:address_id>",
+     "methods": [
+      "GET",
+      "POST"
+     ],
+     "guards": [
+      "role_required('CUSTOMER')"
+     ]
+    },
+    {
+     "fn": "default_address",
+     "url": "/account/addresses/<int:address_id>/default",
+     "methods": [
+      "POST"
+     ],
+     "guards": [
+      "role_required('CUSTOMER')"
+     ]
+    },
+    {
+     "fn": "delete_address",
+     "url": "/account/addresses/<int:address_id>/delete",
+     "methods": [
+      "POST"
+     ],
+     "guards": [
+      "role_required('CUSTOMER')"
+     ]
+    },
+    {
+     "fn": "remove",
+     "url": "/account/remove",
+     "methods": [
+      "POST"
+     ],
+     "guards": [
+      "role_required('CUSTOMER')"
+     ]
+    }
+   ]
+  },
+  "admin": {
+   "name": "admin",
+   "prefix": "/admin",
+   "module": "omsw/controllers/admin.py",
+   "routes": [
+    {
+     "fn": "dashboard",
+     "url": "/admin",
+     "methods": [
+      "GET"
+     ],
+     "guards": [
+      "role_required('ADMIN')"
+     ]
+    },
+    {
+     "fn": "products",
+     "url": "/admin/products",
+     "methods": [
+      "GET"
+     ],
+     "guards": [
+      "role_required('ADMIN')"
+     ]
+    },
+    {
+     "fn": "new_product",
+     "url": "/admin/products/new",
+     "methods": [
+      "GET",
+      "POST"
+     ],
+     "guards": [
+      "role_required('ADMIN')"
+     ]
+    },
+    {
+     "fn": "edit_product",
+     "url": "/admin/products/<int:product_id>/edit",
+     "methods": [
+      "GET",
+      "POST"
+     ],
+     "guards": [
+      "role_required('ADMIN')"
+     ]
+    },
+    {
+     "fn": "delete_product",
+     "url": "/admin/products/<int:product_id>/delete",
+     "methods": [
+      "POST"
+     ],
+     "guards": [
+      "role_required('ADMIN')"
+     ]
+    },
+    {
+     "fn": "restore_product",
+     "url": "/admin/products/<int:product_id>/restore",
+     "methods": [
+      "POST"
+     ],
+     "guards": [
+      "role_required('ADMIN')"
+     ]
+    },
+    {
+     "fn": "categories",
+     "url": "/admin/categories",
+     "methods": [
+      "GET",
+      "POST"
+     ],
+     "guards": [
+      "role_required('ADMIN')"
+     ]
+    },
+    {
+     "fn": "rename_category",
+     "url": "/admin/categories/<int:category_id>",
+     "methods": [
+      "POST"
+     ],
+     "guards": [
+      "role_required('ADMIN')"
+     ]
+    },
+    {
+     "fn": "delete_category",
+     "url": "/admin/categories/<int:category_id>/delete",
+     "methods": [
+      "POST"
+     ],
+     "guards": [
+      "role_required('ADMIN')"
+     ]
+    },
+    {
+     "fn": "audit_log",
+     "url": "/admin/audit",
+     "methods": [
+      "GET"
+     ],
+     "guards": [
+      "role_required('ADMIN')"
+     ]
+    }
+   ]
+  },
+  "media": {
+   "name": "media",
+   "prefix": "",
+   "module": "omsw/controllers/admin.py",
+   "routes": [
+    {
+     "fn": "product_image",
+     "url": "/media/products/<name>",
+     "methods": [
+      "GET"
+     ],
+     "guards": []
+    }
+   ]
+  },
+  "admin_inventory": {
+   "name": "admin_inventory",
+   "prefix": "/admin/inventory",
+   "module": "omsw/controllers/admin_inventory.py",
+   "routes": [
+    {
+     "fn": "inventory",
+     "url": "/admin/inventory",
+     "methods": [
+      "GET"
+     ],
+     "guards": [
+      "role_required('ADMIN')"
+     ]
+    },
+    {
+     "fn": "restock",
+     "url": "/admin/inventory/<int:product_id>/restock",
+     "methods": [
+      "POST"
+     ],
+     "guards": [
+      "role_required('ADMIN')"
+     ]
+    }
+   ]
+  },
+  "admin_orders": {
+   "name": "admin_orders",
+   "prefix": "/admin",
+   "module": "omsw/controllers/admin_orders.py",
+   "routes": [
+    {
+     "fn": "orders",
+     "url": "/admin/orders",
+     "methods": [
+      "GET"
+     ],
+     "guards": [
+      "role_required('ADMIN')"
+     ]
+    },
+    {
+     "fn": "order_detail",
+     "url": "/admin/orders/<int:order_id>",
+     "methods": [
+      "GET"
+     ],
+     "guards": [
+      "role_required('ADMIN')"
+     ]
+    },
+    {
+     "fn": "change_status",
+     "url": "/admin/orders/<int:order_id>/status",
+     "methods": [
+      "POST"
+     ],
+     "guards": [
+      "role_required('ADMIN')"
+     ]
+    },
+    {
+     "fn": "cancel",
+     "url": "/admin/orders/<int:order_id>/cancel",
+     "methods": [
+      "POST"
+     ],
+     "guards": [
+      "role_required('ADMIN')"
+     ]
+    },
+    {
+     "fn": "prescriptions",
+     "url": "/admin/prescriptions",
+     "methods": [
+      "GET"
+     ],
+     "guards": [
+      "role_required('ADMIN')"
+     ]
+    },
+    {
+     "fn": "approve",
+     "url": "/admin/prescriptions/<int:order_id>/approve",
+     "methods": [
+      "POST"
+     ],
+     "guards": [
+      "role_required('ADMIN')"
+     ]
+    },
+    {
+     "fn": "reject",
+     "url": "/admin/prescriptions/<int:order_id>/reject",
+     "methods": [
+      "POST"
+     ],
+     "guards": [
+      "role_required('ADMIN')"
+     ]
+    }
+   ]
+  },
+  "admin_users": {
+   "name": "admin_users",
+   "prefix": "/admin",
+   "module": "omsw/controllers/admin_users.py",
+   "routes": [
+    {
+     "fn": "users",
+     "url": "/admin/users",
+     "methods": [
+      "GET"
+     ],
+     "guards": [
+      "role_required('ADMIN')"
+     ]
+    },
+    {
+     "fn": "user_detail",
+     "url": "/admin/users/<int:user_id>",
+     "methods": [
+      "GET"
+     ],
+     "guards": [
+      "role_required('ADMIN')"
+     ]
+    },
+    {
+     "fn": "set_active",
+     "url": "/admin/users/<int:user_id>/active",
+     "methods": [
+      "POST"
+     ],
+     "guards": [
+      "role_required('ADMIN')"
+     ]
+    },
+    {
+     "fn": "settings",
+     "url": "/admin/settings",
+     "methods": [
+      "GET",
+      "POST"
+     ],
+     "guards": [
+      "role_required('ADMIN')"
+     ]
+    }
+   ]
+  },
+  "auth": {
+   "name": "auth",
+   "prefix": "",
+   "module": "omsw/controllers/auth.py",
+   "routes": [
+    {
+     "fn": "register",
+     "url": "/register",
+     "methods": [
+      "GET",
+      "POST"
+     ],
+     "guards": []
+    },
+    {
+     "fn": "verify",
+     "url": "/verify/<token>",
+     "methods": [
+      "GET"
+     ],
+     "guards": []
+    },
+    {
+     "fn": "resend_verification",
+     "url": "/verify/resend",
+     "methods": [
+      "GET",
+      "POST"
+     ],
+     "guards": []
+    },
+    {
+     "fn": "login",
+     "url": "/login",
+     "methods": [
+      "GET",
+      "POST"
+     ],
+     "guards": []
+    },
+    {
+     "fn": "logout",
+     "url": "/logout",
+     "methods": [
+      "POST"
+     ],
+     "guards": []
+    },
+    {
+     "fn": "forgot_password",
+     "url": "/forgot-password",
+     "methods": [
+      "GET",
+      "POST"
+     ],
+     "guards": []
+    },
+    {
+     "fn": "reset_password",
+     "url": "/reset/<token>",
+     "methods": [
+      "GET",
+      "POST"
+     ],
+     "guards": []
+    }
+   ]
+  },
+  "cart": {
+   "name": "cart",
+   "prefix": "/cart",
+   "module": "omsw/controllers/cart.py",
+   "routes": [
+    {
+     "fn": "view",
+     "url": "/cart",
+     "methods": [
+      "GET"
+     ],
+     "guards": [
+      "role_required('CUSTOMER')"
+     ]
+    },
+    {
+     "fn": "add",
+     "url": "/cart/add/<int:product_id>",
+     "methods": [
+      "POST"
+     ],
+     "guards": []
+    },
+    {
+     "fn": "update",
+     "url": "/cart/update/<int:product_id>",
+     "methods": [
+      "POST"
+     ],
+     "guards": [
+      "role_required('CUSTOMER')"
+     ]
+    },
+    {
+     "fn": "remove",
+     "url": "/cart/remove/<int:product_id>",
+     "methods": [
+      "POST"
+     ],
+     "guards": [
+      "role_required('CUSTOMER')"
+     ]
+    }
+   ]
+  },
+  "catalog": {
+   "name": "catalog",
+   "prefix": "",
+   "module": "omsw/controllers/catalog.py",
+   "routes": [
+    {
+     "fn": "home",
+     "url": "/",
+     "methods": [
+      "GET"
+     ],
+     "guards": []
+    },
+    {
+     "fn": "favicon",
+     "url": "/favicon.ico",
+     "methods": [
+      "GET"
+     ],
+     "guards": []
+    },
+    {
+     "fn": "category",
+     "url": "/category/<int:category_id>",
+     "methods": [
+      "GET"
+     ],
+     "guards": []
+    },
+    {
+     "fn": "search",
+     "url": "/search",
+     "methods": [
+      "GET"
+     ],
+     "guards": []
+    },
+    {
+     "fn": "product",
+     "url": "/product/<int:product_id>",
+     "methods": [
+      "GET"
+     ],
+     "guards": []
+    }
+   ]
+  },
+  "checkout": {
+   "name": "checkout",
+   "prefix": "",
+   "module": "omsw/controllers/checkout.py",
+   "routes": [
+    {
+     "fn": "checkout",
+     "url": "/checkout",
+     "methods": [
+      "GET",
+      "POST"
+     ],
+     "guards": [
+      "role_required('CUSTOMER')"
+     ]
+    },
+    {
+     "fn": "done",
+     "url": "/checkout/done/<int:order_id>",
+     "methods": [
+      "GET"
+     ],
+     "guards": [
+      "role_required('CUSTOMER')"
+     ]
+    }
+   ]
+  },
+  "orders": {
+   "name": "orders",
+   "prefix": "",
+   "module": "omsw/controllers/orders.py",
+   "routes": [
+    {
+     "fn": "my_orders",
+     "url": "/orders",
+     "methods": [
+      "GET"
+     ],
+     "guards": [
+      "role_required('CUSTOMER')"
+     ]
+    },
+    {
+     "fn": "order_detail",
+     "url": "/orders/<int:order_id>",
+     "methods": [
+      "GET"
+     ],
+     "guards": [
+      "role_required('CUSTOMER')"
+     ]
+    },
+    {
+     "fn": "invoice",
+     "url": "/orders/<int:order_id>/invoice",
+     "methods": [
+      "GET"
+     ],
+     "guards": [
+      "login_required"
+     ]
+    },
+    {
+     "fn": "cancel",
+     "url": "/orders/<int:order_id>/cancel",
+     "methods": [
+      "POST"
+     ],
+     "guards": [
+      "role_required('CUSTOMER')"
+     ]
+    },
+    {
+     "fn": "prescription_file",
+     "url": "/prescriptions/<int:prescription_id>/file",
+     "methods": [
+      "GET"
+     ],
+     "guards": [
+      "login_required"
+     ]
+    }
+   ]
+  }
+ },
+ "classes": {
+  "ProductImageStore": {
+   "module": "omsw/adapters/file_storage.py",
+   "bases": [],
+   "methods": [
+    "__init__(folder)",
+    "save(data)"
+   ],
+   "fields": []
+  },
+  "PrescriptionStore": {
+   "module": "omsw/adapters/file_storage.py",
+   "bases": [],
+   "methods": [
+    "__init__(folder, key_material)",
+    "save(data)",
+    "load(name)"
+   ],
+   "fields": []
+  },
+  "Message": {
+   "module": "omsw/adapters/notifier.py",
+   "bases": [],
+   "methods": [],
+   "fields": [
+    "to",
+    "subject",
+    "body",
+    "sent_at"
+   ]
+  },
+  "OutboxNotifier": {
+   "module": "omsw/adapters/notifier.py",
+   "bases": [],
+   "methods": [
+    "__init__(folder)",
+    "send(to, subject, body)"
+   ],
+   "fields": []
+  },
+  "SmtpNotifier": {
+   "module": "omsw/adapters/notifier.py",
+   "bases": [],
+   "methods": [
+    "__init__(host, port, user, password, sender)",
+    "send(to, subject, body)"
+   ],
+   "fields": []
+  },
+  "CardDetails": {
+   "module": "omsw/adapters/payment_gateway.py",
+   "bases": [],
+   "methods": [],
+   "fields": [
+    "holder",
+    "number",
+    "exp_month",
+    "exp_year",
+    "cvc"
+   ]
+  },
+  "AuthResult": {
+   "module": "omsw/adapters/payment_gateway.py",
+   "bases": [],
+   "methods": [],
+   "fields": [
+    "approved",
+    "transaction_ref",
+    "message"
+   ]
+  },
+  "IPaymentGateway": {
+   "module": "omsw/adapters/payment_gateway.py",
+   "bases": [
+    "Protocol"
+   ],
+   "methods": [
+    "authorize(amount, card, reference)",
+    "refund(transaction_ref, amount)"
+   ],
+   "fields": []
+  },
+  "SimulatedGateway": {
+   "module": "omsw/adapters/payment_gateway.py",
+   "bases": [],
+   "methods": [
+    "__init__()",
+    "authorize(amount, card, reference)",
+    "refund(transaction_ref, amount)"
+   ],
+   "fields": []
+  },
+  "Config": {
+   "module": "omsw/config.py",
+   "bases": [],
+   "methods": [],
+   "fields": []
+  },
+  "TestConfig": {
+   "module": "omsw/config.py",
+   "bases": [
+    "Config"
+   ],
+   "methods": [],
+   "fields": []
+  },
+  "Bill": {
+   "module": "omsw/domain.py",
+   "bases": [],
+   "methods": [
+    "free_delivery()"
+   ],
+   "fields": [
+    "subtotal",
+    "delivery_fee",
+    "total"
+   ]
+  },
+  "StorageError": {
+   "module": "omsw/filetypes.py",
+   "bases": [
+    "Exception"
+   ],
+   "methods": [],
+   "fields": []
+  },
+  "ProductRepository": {
+   "module": "omsw/repositories/products.py",
+   "bases": [],
+   "methods": [
+    "__init__(db)",
+    "categories()",
+    "category(category_id)",
+    "find_active_by_category(category_id, today)",
+    "search_active(keyword, category_id, in_stock_only, today)",
+    "find_sellable(product_id, today)",
+    "find_by_id(product_id)"
+   ],
+   "fields": []
+  },
+  "SettingsRepository": {
+   "module": "omsw/repositories/settings.py",
+   "bases": [],
+   "methods": [
+    "__init__(db)",
+    "get(key)",
+    "get_int(key)",
+    "get_decimal(key)",
+    "all()",
+    "set(key, value)"
+   ],
+   "fields": []
+  },
+  "UserRepository": {
+   "module": "omsw/repositories/users.py",
+   "bases": [],
+   "methods": [
+    "__init__(db)",
+    "by_id(user_id)",
+    "by_email(email)",
+    "insert(full_name, email, phone, password_hash, role, active)",
+    "update(user_id)",
+    "add_token(user_id, token_hash, token_type, expires_at)",
+    "find_token(token_hash, token_type)",
+    "use_token(token_id, used_at)",
+    "expire_tokens(user_id, token_type, now)",
+    "addresses(user_id)",
+    "address(user_id, address_id)"
+   ],
+   "fields": []
+  },
+  "InvalidCredentials": {
+   "module": "omsw/services/accounts.py",
+   "bases": [
+    "Exception"
+   ],
+   "methods": [],
+   "fields": []
+  },
+  "AccountUnavailable": {
+   "module": "omsw/services/accounts.py",
+   "bases": [
+    "Exception"
+   ],
+   "methods": [],
+   "fields": []
+  },
+  "TokenError": {
+   "module": "omsw/services/accounts.py",
+   "bases": [
+    "Exception"
+   ],
+   "methods": [],
+   "fields": []
+  },
+  "AccountService": {
+   "module": "omsw/services/accounts.py",
+   "bases": [],
+   "methods": [
+    "__init__()",
+    "create_user(full_name, email, phone, password, role, active)",
+    "register(full_name, email, phone, password, confirm_password)",
+    "verify_email(raw)",
+    "is_unverified(user)",
+    "resend_verification(email)",
+    "authenticate(email, password)",
+    "request_password_reset(email)",
+    "check_reset_token(raw)",
+    "reset_password(raw, password, confirm_password)",
+    "update_profile(uid, full_name, phone)",
+    "change_password(uid, current, password, confirm_password)",
+    "add_address(uid, street, city, phone)",
+    "get_address(uid, address_id)",
+    "update_address(uid, address_id, street, city, phone)",
+    "set_default_address(uid, address_id)",
+    "delete_address(uid, address_id)",
+    "remove_account(uid, password)"
+   ],
+   "fields": []
+  },
+  "IStockObserver": {
+   "module": "omsw/services/alerts.py",
+   "bases": [
+    "Protocol"
+   ],
+   "methods": [
+    "on_stock_changed(conn, product_id)"
+   ],
+   "fields": []
+  },
+  "StockAlertService": {
+   "module": "omsw/services/alerts.py",
+   "bases": [],
+   "methods": [
+    "on_stock_changed(conn, product_id)"
+   ],
+   "fields": []
+  },
+  "QuantityExceeded": {
+   "module": "omsw/services/cart.py",
+   "bases": [
+    "Exception"
+   ],
+   "methods": [
+    "__init__(allowed, reason)"
+   ],
+   "fields": []
+  },
+  "CartService": {
+   "module": "omsw/services/cart.py",
+   "bases": [],
+   "methods": [
+    "__init__()",
+    "max_qty()",
+    "cart_id(user_id)",
+    "lines(user_id)",
+    "bill(lines)",
+    "add_item(user_id, product_id, raw_qty)",
+    "set_quantity(user_id, product_id, raw_qty)",
+    "remove(user_id, product_id)",
+    "count(user_id)"
+   ],
+   "fields": []
+  },
+  "CatalogService": {
+   "module": "omsw/services/catalog.py",
+   "bases": [],
+   "methods": [
+    "__init__()",
+    "categories()",
+    "delivery_terms()",
+    "category(category_id)",
+    "category_products(category_id)",
+    "search(keyword, category_id, in_stock_only)",
+    "product(product_id)"
+   ],
+   "fields": []
+  },
+  "InsufficientStock": {
+   "module": "omsw/services/inventory.py",
+   "bases": [
+    "Exception"
+   ],
+   "methods": [
+    "__init__(product_id, requested, available, name)"
+   ],
+   "fields": []
+  },
+  "InventoryService": {
+   "module": "omsw/services/inventory.py",
+   "bases": [],
+   "methods": [
+    "__init__(observers)",
+    "reduce_stock(items, user_id, note)",
+    "restore_stock(items, user_id, note)",
+    "restock(product_id, raw_qty, admin_id)",
+    "overview()"
+   ],
+   "fields": []
+  },
+  "InvalidTransition": {
+   "module": "omsw/services/lifecycle.py",
+   "bases": [
+    "Exception"
+   ],
+   "methods": [],
+   "fields": []
+  },
+  "OrderLifecycle": {
+   "module": "omsw/services/lifecycle.py",
+   "bases": [],
+   "methods": [
+    "__init__()",
+    "approve_prescription(order_id, admin_id)",
+    "reject_prescription(order_id, admin_id, reason)",
+    "advance(order_id, admin_id, target, note)",
+    "admin_cancel(order_id, admin_id, reason)",
+    "customer_cancel(order_id, user_id, reason)"
+   ],
+   "fields": []
+  },
+  "OrderQueries": {
+   "module": "omsw/services/order_queries.py",
+   "bases": [],
+   "methods": [
+    "__init__()",
+    "for_customer(user_id)",
+    "search(status, date_from, date_to, customer, limit)",
+    "detail(order_id, user_id)",
+    "dashboard()",
+    "pending_prescriptions()",
+    "prescription(prescription_id)"
+   ],
+   "fields": []
+  },
+  "ItemsUnavailable": {
+   "module": "omsw/services/orders.py",
+   "bases": [
+    "Exception"
+   ],
+   "methods": [
+    "__init__(problems)"
+   ],
+   "fields": []
+  },
+  "PaymentDeclined": {
+   "module": "omsw/services/orders.py",
+   "bases": [
+    "Exception"
+   ],
+   "methods": [],
+   "fields": []
+  },
+  "EmptyCart": {
+   "module": "omsw/services/orders.py",
+   "bases": [
+    "Exception"
+   ],
+   "methods": [],
+   "fields": []
+  },
+  "OrderService": {
+   "module": "omsw/services/orders.py",
+   "bases": [],
+   "methods": [
+    "__init__()",
+    "place_order(user_id, form, files)",
+    "get_for_customer(user_id, order_id)"
+   ],
+   "fields": []
+  },
+  "PrescriptionUpload": {
+   "module": "omsw/services/prescriptions.py",
+   "bases": [],
+   "methods": [],
+   "fields": [
+    "data",
+    "original_name",
+    "content_type"
+   ]
+  },
+  "ProductAdminService": {
+   "module": "omsw/services/products_admin.py",
+   "bases": [],
+   "methods": [
+    "__init__()",
+    "validate(form, creating)",
+    "create(form, upload, admin_id)",
+    "update(product_id, form, upload, admin_id)",
+    "soft_delete(product_id, admin_id)",
+    "restore(product_id, admin_id)",
+    "list_all(keyword)",
+    "add_category(form, admin_id)",
+    "rename_category(category_id, form, admin_id)",
+    "delete_category(category_id, admin_id)"
+   ],
+   "fields": []
+  },
+  "UserAdminService": {
+   "module": "omsw/services/users_admin.py",
+   "bases": [],
+   "methods": [
+    "__init__()",
+    "list(keyword)",
+    "customer(user_id)",
+    "details(user_id)",
+    "set_active(user_id, active, admin_id)",
+    "settings()",
+    "update_settings(form, admin_id)"
+   ],
+   "fields": []
+  },
+  "ValidationError": {
+   "module": "omsw/services/validation.py",
+   "bases": [
+    "Exception"
+   ],
+   "methods": [
+    "__init__(errors)"
+   ],
+   "fields": []
+  }
+ },
+ "functions": {
+  "omsw/__init__.py": [
+   "create_app(config_class)"
+  ],
+  "omsw/adapters/notifier.py": [
+   "build_notifier(config)"
+  ],
+  "omsw/cli.py": [
+   "init_db_command()",
+   "create_admin_command(name, email, phone, password)",
+   "backup_db_command(target)",
+   "init_app(app)"
+  ],
+  "omsw/clock.py": [
+   "now()",
+   "today()",
+   "iso(dt)",
+   "parse(value)"
+  ],
+  "omsw/controllers/__init__.py": [
+   "register_blueprints(app)"
+  ],
+  "omsw/controllers/auth.py": [
+   "home_for(user)"
+  ],
+  "omsw/controllers/cart.py": [
+   "cart_page(status, error, problems)"
+  ],
+  "omsw/controllers/errors.py": [
+   "init_app(app)"
+  ],
+  "omsw/db.py": [
+   "get_db()",
+   "close_db(_exc)",
+   "init_db()",
+   "after_commit(callback)",
+   "transaction()",
+   "init_app(app)"
+  ],
+  "omsw/domain.py": [
+   "money(value)",
+   "bill(lines, delivery_fee, free_threshold)",
+   "allowed_next(status)",
+   "can_cancel(status)",
+   "luhn_ok(number)"
+  ],
+  "omsw/filetypes.py": [
+   "sniff_image(data)",
+   "sniff_document(data)"
+  ],
+  "omsw/formatting.py": [
+   "money(value)",
+   "status_badge(status)",
+   "cart_count()",
+   "init_app(app)"
+  ],
+  "omsw/repositories/products.py": [
+   "like_pattern(keyword)"
+  ],
+  "omsw/security.py": [
+   "hash_password(password)",
+   "verify_password(password_hash, password)",
+   "password_problems(password)",
+   "hash_token(raw)",
+   "new_token()",
+   "csrf_token()",
+   "log_in(user_row)",
+   "log_out()",
+   "current_user()",
+   "login_required(view)",
+   "role_required(role)",
+   "init_app(app)"
+  ],
+  "omsw/services/alerts.py": [
+   "default_observers()",
+   "check_low_stock(conn, product_id)"
+  ],
+  "omsw/services/audit.py": [
+   "record(user_id, entity_type, entity_id, action, old, new, conn)",
+   "recent(limit, entity_type)"
+  ],
+  "omsw/services/cart.py": [
+   "line_problem(line, max_qty, on)",
+   "parse_qty(raw)"
+  ],
+  "omsw/services/catalog.py": [
+   "today()",
+   "is_available(product, on)",
+   "availability(product)"
+  ],
+  "omsw/services/notifications.py": [
+   "send(template, to, subject)",
+   "send_after_commit(template, to, subject)"
+  ],
+  "omsw/services/order_queries.py": [
+   "parse_date(raw)"
+  ],
+  "omsw/services/orders.py": [
+   "parse_card(form)"
+  ],
+  "omsw/services/prescriptions.py": [
+   "store()",
+   "read_upload(file_storage, field)"
+  ],
+  "omsw/services/products_admin.py": [
+   "snapshot(row)"
+  ],
+  "omsw/services/validation.py": [
+   "require(errors, field, value, message, max_len)",
+   "email(errors, value, field)",
+   "phone(errors, value, field, required)"
+  ]
+ }
+}

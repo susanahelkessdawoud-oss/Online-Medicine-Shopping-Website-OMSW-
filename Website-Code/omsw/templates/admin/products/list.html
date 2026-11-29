@@ -1,0 +1,42 @@
+{% extends "admin/_base.html" %}
+{% from "_forms.html" import csrf %}
+{% block title %}Products{% endblock %}
+{% block admin %}
+<div class="page-head">
+  <h1>Products</h1>
+  <a class="btn btn-primary" href="{{ url_for('admin.new_product') }}">Add product</a>
+</div>
+<form class="search-bar" role="search" method="get">
+  <label for="q" class="visually-hidden">Search products</label>
+  <input type="search" id="q" name="q" class="form-control" value="{{ q }}" placeholder="Name or manufacturer">
+  <button class="btn btn-outline-primary" type="submit">Search</button>
+</form>
+{% if products %}
+<div class="table-responsive">
+<table class="table align-middle">
+  <thead><tr><th scope="col">Product</th><th scope="col">Category</th><th scope="col" class="num">Price</th><th scope="col" class="num">Stock</th><th scope="col">Expiry</th><th scope="col">Status</th><th scope="col"><span class="visually-hidden">Actions</span></th></tr></thead>
+  <tbody>
+  {% for p in products %}
+    <tr class="{% if not p.is_active %}row-muted{% endif %}">
+      <td><a href="{{ url_for('admin.edit_product', product_id=p.product_id) }}">{{ p.name }}</a>{% if p.requires_prescription %} <span class="badge badge-rx">Rx</span>{% endif %}<div class="meta">{{ p.manufacturer or "" }}</div></td>
+      <td>{{ p.category_name }}</td>
+      <td class="num">{{ p.price|money }}</td>
+      <td class="num">{{ p.quantity_in_stock }}</td>
+      <td>{{ p.expiry_date or "—" }}</td>
+      <td>{{ "In store" if p.is_active else "Removed" }}</td>
+      <td class="row-actions">
+        {% if p.is_active %}
+        <form method="post" action="{{ url_for('admin.delete_product', product_id=p.product_id) }}" data-confirm="Remove {{ p.name }} from the store? It stays in past orders.">{{ csrf() }}<button type="submit" class="btn btn-link p-0 text-danger">Remove</button></form>
+        {% else %}
+        <form method="post" action="{{ url_for('admin.restore_product', product_id=p.product_id) }}">{{ csrf() }}<button type="submit" class="btn btn-link p-0">Restore</button></form>
+        {% endif %}
+      </td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% else %}
+<div class="empty-state"><p>{% if q %}No products match “{{ q }}”.{% else %}No products yet.{% endif %}</p><a class="btn btn-primary" href="{{ url_for('admin.new_product') }}">Add the first product</a></div>
+{% endif %}
+{% endblock %}

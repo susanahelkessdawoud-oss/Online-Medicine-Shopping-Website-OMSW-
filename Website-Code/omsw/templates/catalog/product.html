@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% from "_forms.html" import csrf %}
+{% from "_icons.html" import icon %}
+{% block title %}{{ p.name }}{% endblock %}
+{% block content %}
+{% set av = availability(p) %}
+<nav aria-label="Breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="/">Shop</a></li><li class="breadcrumb-item"><a href="{{ url_for('catalog.category', category_id=p.category_id) }}">{{ p.category_name }}</a></li><li class="breadcrumb-item active" aria-current="page">{{ p.name }}</li></ol></nav>
+<div class="product-detail">
+  <div class="product-detail__media">
+    {% if p.image_url %}<img src="{{ p.image_url }}" alt="{{ p.name }}">{% else %}<span class="product-card__placeholder" aria-hidden="true">{{ icon("pill", "product-card__placeholder-icon") }}<span>{{ p.dosage_form or "Medicine" }}</span></span>{% endif %}
+    {% if p.requires_prescription %}<span class="badge badge-rx">Rx</span>{% endif %}
+  </div>
+  <div class="product-detail__body">
+    <h1>{{ p.name }}</h1>
+    {% if p.requires_prescription %}<p><span class="badge badge-rx">Rx</span> <strong>Prescription required.</strong> You upload the prescription at checkout; the pharmacist approves it before the order is confirmed.</p>{% endif %}
+    <p class="price price--lg">{{ p.price|money }}</p>
+    <p class="stock stock--{{ av[1] }}">{{ av[0] }}</p>
+    <dl class="spec">
+      <dt>Manufacturer</dt><dd>{{ p.manufacturer or "—" }}</dd>
+      <dt>Dosage form</dt><dd>{{ p.dosage_form or "—" }}</dd>
+      <dt>Category</dt><dd>{{ p.category_name }}</dd>
+    </dl>
+    {% if p.description %}<p>{{ p.description }}</p>{% endif %}
+    {% set user = current_user() %}
+    {% if not user or user.role == 'CUSTOMER' %}
+      {% if av[1] != 'out' %}
+      <form method="post" action="{{ url_for('cart.add', product_id=p.product_id) }}" class="buy-box" novalidate>
+        {{ csrf() }}
+        <div class="buy-box__qty">
+          <label for="quantity" class="form-label">Quantity</label>
+          <input type="number" id="quantity" name="quantity" class="form-control{% if cart_error %} is-invalid{% endif %}" value="1" min="1" max="{{ [p.quantity_in_stock, max_qty]|min }}" data-stepper step="1" required{% if cart_error %} aria-invalid="true" aria-describedby="quantity-error"{% endif %}>
+        </div>
+        <button type="submit" class="btn btn-primary btn-lg">{{ icon("cart") }}<span>Add to cart</span></button>
+        {% if cart_error %}<div id="quantity-error" class="invalid-feedback d-block" role="alert">{{ cart_error }}</div>{% endif %}
+        {% if not user %}<p class="meta">You will be asked to log in or create an account first.</p>{% endif %}
+      </form>
+      {% else %}
+      <p class="meta">This product is out of stock. Check back after the next delivery.</p>
+      {% endif %}
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

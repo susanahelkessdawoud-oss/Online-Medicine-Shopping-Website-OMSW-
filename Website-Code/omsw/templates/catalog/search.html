@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Search{% endblock %}
+{% block content %}
+<h1>Search</h1>
+<form class="search-filters" role="search" method="get" action="{{ url_for('catalog.search') }}">
+  <div class="search-filters__q">
+    <label for="q" class="form-label">Keyword</label>
+    <input type="search" id="q" name="q" class="form-control" value="{{ q }}" maxlength="100">
+  </div>
+  <div>
+    <label for="category" class="form-label">Category</label>
+    <select id="category" name="category" class="form-select">
+      <option value="">All categories</option>
+      {% for c in categories %}<option value="{{ c.category_id }}" {% if c.category_id == category_id %}selected{% endif %}>{{ c.name }}</option>{% endfor %}
+    </select>
+  </div>
+  <div class="form-check align-self-end">
+    <input class="form-check-input" type="checkbox" id="in_stock" name="in_stock" value="1" {% if in_stock %}checked{% endif %}>
+    <label class="form-check-label" for="in_stock">In stock only</label>
+  </div>
+  <button type="submit" class="btn btn-primary align-self-end">Search</button>
+</form>
+{% if results %}
+  <p class="meta" role="status">{{ results|length }} product{{ "s" if results|length != 1 }} found{% if q %} for “{{ q }}”{% endif %}</p>
+  <div class="product-grid">{% for p in results %}{% include "catalog/_card.html" %}{% endfor %}</div>
+{% else %}
+  <div class="empty-state" role="status">
+    <p><strong>No products found</strong>{% if q %} for “{{ q }}”{% endif %}. Check the spelling, or browse a category:</p>
+    <ul class="chip-list">{% for c in categories %}<li><a href="{{ url_for('catalog.category', category_id=c.category_id) }}">{{ c.name }}</a></li>{% endfor %}</ul>
+  </div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,46 @@
+{# Form helpers: every field has a visible label and its error is rendered directly under it (NFR-022). #}
+{% macro _describedby(name, err, help) -%}
+{%- if err or help %} aria-describedby="{{ ((name ~ '-error') if err else '') ~ (' ' if err and help else '') ~ ((name ~ '-help') if help else '') }}"{% endif -%}
+{%- if err %} aria-invalid="true"{% endif -%}
+{%- endmacro %}
+
+{% macro _feedback(name, err, help) -%}
+    {% if help %}<div id="{{ name }}-help" class="form-text">{{ help }}</div>{% endif %}
+    {% if err %}<div id="{{ name }}-error" class="invalid-feedback d-block">{{ err }}</div>{% endif %}
+{%- endmacro %}
+
+{% macro _label(name, label, required) -%}
+<label for="{{ name }}" class="form-label">{{ label }}{% if not required %} <span class="optional">(optional)</span>{% endif %}</label>
+{%- endmacro %}
+
+{% macro field(name, label, value="", type="text", errors={}, autocomplete=None, help=None, required=True, attrs="", input_name=None) %}
+  {% set err = errors.get(name) %}
+  <div class="mb-3">
+    {{ _label(name, label, required) }}
+    <input type="{{ type }}" class="form-control{% if err %} is-invalid{% endif %}" id="{{ name }}" name="{{ input_name or name }}"{% if type != 'password' and type != 'file' %} value="{{ value if value is not none else '' }}"{% endif %}{% if autocomplete %} autocomplete="{{ autocomplete }}"{% endif %}{% if required %} required{% endif %}{{ _describedby(name, err, help) }} {{ attrs|safe }}>
+    {{ _feedback(name, err, help) }}
+  </div>
+{% endmacro %}
+
+{% macro select(name, label, options, selected=None, errors={}, placeholder="Choose…", required=True, help=None) %}
+  {% set err = errors.get(name) %}
+  <div class="mb-3">
+    {{ _label(name, label, required) }}
+    <select class="form-select{% if err %} is-invalid{% endif %}" id="{{ name }}" name="{{ name }}"{% if required %} required{% endif %}{{ _describedby(name, err, help) }}>
+      {% if placeholder %}<option value="">{{ placeholder }}</option>{% endif %}
+      {% for value, text in options %}<option value="{{ value }}"{% if selected is not none and value|string == selected|string %} selected{% endif %}>{{ text }}</option>{% endfor %}
+    </select>
+    {{ _feedback(name, err, help) }}
+  </div>
+{% endmacro %}
+
+{% macro textarea(name, label, value="", errors={}, required=False, rows=4, help=None) %}
+  {% set err = errors.get(name) %}
+  <div class="mb-3">
+    {{ _label(name, label, required) }}
+    <textarea class="form-control{% if err %} is-invalid{% endif %}" id="{{ name }}" name="{{ name }}" rows="{{ rows }}"{% if required %} required{% endif %}{{ _describedby(name, err, help) }}>{{ value or '' }}</textarea>
+    {{ _feedback(name, err, help) }}
+  </div>
+{% endmacro %}
+
+{% macro csrf() %}<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">{% endmacro %}

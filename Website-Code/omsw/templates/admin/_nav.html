@@ -1,0 +1,13 @@
+{% from "_icons.html" import icon %}
+<nav class="admin-nav" aria-label="Admin sections">
+  {% set here = request.endpoint or "" %}
+  <a href="{{ url_for('admin.dashboard') }}" {% if here == 'admin.dashboard' %}aria-current="page"{% endif %}>{{ icon("pulse") }}<span>Dashboard</span></a>
+  <a href="{{ url_for('admin_orders.orders') }}" {% if 'orders' in here %}aria-current="page"{% endif %}>{{ icon("package") }}<span>Orders</span></a>
+  <a href="{{ url_for('admin_orders.prescriptions') }}" {% if 'prescription' in here %}aria-current="page"{% endif %}>{{ icon("rx") }}<span>Prescriptions</span></a>
+  <a href="{{ url_for('admin.products') }}" {% if 'product' in here %}aria-current="page"{% endif %}>{{ icon("pill") }}<span>Products</span></a>
+  <a href="{{ url_for('admin_inventory.inventory') }}" {% if 'inventory' in here or 'restock' in here %}aria-current="page"{% endif %}>{{ icon("box") }}<span>Inventory</span></a>
+  <a href="{{ url_for('admin.categories') }}" {% if 'categor' in here %}aria-current="page"{% endif %}>{{ icon("grid") }}<span>Categories</span></a>
+  <a href="{{ url_for('admin_users.users') }}" {% if 'admin_users.user' in here %}aria-current="page"{% endif %}>{{ icon("users") }}<span>Customers</span></a>
+  <a href="{{ url_for('admin_users.settings') }}" {% if here == 'admin_users.settings' %}aria-current="page"{% endif %}>{{ icon("settings") }}<span>Settings</span></a>
+  <a href="{{ url_for('admin.audit_log') }}" {% if 'audit' in here %}aria-current="page"{% endif %}>{{ icon("list") }}<span>Audit log</span></a>
+</nav>

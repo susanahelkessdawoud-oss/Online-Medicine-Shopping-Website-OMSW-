@@ -1,0 +1,5 @@
+<dl class="bill-rows">
+  <dt>Subtotal</dt><dd class="num">{{ bill.subtotal|money }}</dd>
+  <dt>Delivery</dt><dd class="num">{% if bill.free_delivery %}Free{% else %}{{ bill.delivery_fee|money }}{% endif %}</dd>
+  <dt class="bill-rows__total">Total</dt><dd class="num bill-rows__total">{{ bill.total|money }}</dd>
+</dl>
