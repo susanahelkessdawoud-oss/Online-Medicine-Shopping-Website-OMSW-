@@ -1,6 +1,7 @@
 """Single source of 'now' so time-based rules (lock-out, token expiry, idle timeout) are testable."""
 from datetime import date, datetime, timezone
-from zoneinfo import ZoneInfo
+import logging
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 from flask import current_app, has_app_context
 
@@ -16,8 +17,17 @@ def now() -> datetime:
 
 def today() -> date:
     """Calendar date at the pharmacy (config STORE_TIMEZONE). Expiry dates are compared with this (NFR-005)."""
-    tz = ZoneInfo(current_app.config.get("STORE_TIMEZONE", "Africa/Cairo")) if has_app_context() else timezone.utc
-    return now().replace(tzinfo=timezone.utc).astimezone(tz).date()
+    utc_now = now().replace(tzinfo=timezone.utc)
+    if not has_app_context():
+        return utc_now.date()
+    key = current_app.config.get("STORE_TIMEZONE", "Africa/Cairo")
+    try:
+        return utc_now.astimezone(ZoneInfo(key)).date()
+    except ZoneInfoNotFoundError:
+        # Windows has no IANA time-zone database; requirements.txt installs tzdata for it. If it is still missing,
+        # use the computer's own time zone (normally the pharmacy's) instead of failing every page.
+        logging.getLogger(__name__).warning("Time zone %s not found (pip install tzdata); using the computer's clock.", key)
+        return utc_now.astimezone().date()
 
 
 def iso(dt: datetime) -> str:
